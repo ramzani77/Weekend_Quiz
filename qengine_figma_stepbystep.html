@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QEngine Figma — Exact Step by Step</title>
+<style>
+:root {
+  --bg:#f9f8f6;--surface:#fff;--border:#e4e2db;
+  --text:#1a1a18;--muted:#6b6960;
+  --purple:#534AB7;--purple-bg:#EEEDFE;--purple-bd:#AFA9EC;
+  --green:#3B6D11;--green-bg:#EAF3DE;--green-bd:#97C459;
+  --amber:#854F0B;--amber-bg:#FAEEDA;--amber-bd:#EF9F27;
+  --teal:#0F6E56;--teal-bg:#E1F5EE;--teal-bd:#5DCAA5;
+  --red:#A32D2D;--red-bg:#FCEBEB;--red-bd:#F09595;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#161614;--surface:#1f1f1d;--border:#2e2e2b;--text:#e8e6df;--muted:#9c9a92;--purple:#AFA9EC;--purple-bg:#26215C;--purple-bd:#534AB7;--green:#97C459;--green-bg:#173404;--green-bd:#3B6D11;--amber:#EF9F27;--amber-bg:#412402;--amber-bd:#854F0B;--teal:#5DCAA5;--teal-bg:#04342C;--teal-bd:#0F6E56;--red:#F09595;--red-bg:#501313;--red-bd:#A32D2D;}
+}
+*,*::before,*::after{box-sizing:inherit;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 108px);}
+body{margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;}
+
+/* TOPBAR */
+.topbar{background:var(--surface);border-bottom:0.5px solid var(--border);padding:10px 14px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:100;}
+.topbar-title{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:8px;}
+.tabs{display:flex;gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:0;}
+.tab{padding:8px 13px;border-radius:8px 8px 0 0;font-size:12px;cursor:pointer;border:0.5px solid var(--border);border-bottom:none;background:var(--bg);color:var(--muted);white-space:nowrap;flex-shrink:0;font-weight:500;}
+.tab.active{background:var(--surface);color:var(--purple);border-color:var(--purple-bd);}
+
+/* PANELS */
+.panel{display:none;padding:14px 14px 100px;}
+.panel.active{display:block;}
+
+/* TYPE */
+h1{font-size:18px;font-weight:700;margin:14px 0 4px;}
+h2{font-size:15px;font-weight:700;margin:22px 0 8px;display:flex;align-items:center;gap:8px;}
+p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6;}
+
+/* ACTION STEP — the main element */
+.action{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+.action-head{padding:10px 14px;display:flex;align-items:flex-start;gap:10px;border-bottom:0.5px solid var(--border);}
+.action-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.n-g{background:var(--green-bg);color:var(--green);}
+.n-p{background:var(--purple-bg);color:var(--purple);}
+.n-t{background:var(--teal-bg);color:var(--teal);}
+.n-a{background:var(--amber-bg);color:var(--amber);}
+.n-r{background:var(--red-bg);color:var(--red);}
+.action-title{font-size:13px;font-weight:700;line-height:1.4;}
+.action-body{padding:10px 14px;font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* WHERE TO LOOK */
+.where{background:var(--purple-bg);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--purple);margin:6px 0;line-height:1.5;}
+.what{background:var(--green-bg);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--green);margin:6px 0;line-height:1.5;}
+.type{background:var(--amber-bg);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--amber);margin:6px 0;line-height:1.5;font-family:monospace;}
+.warn{background:var(--red-bg);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--red);margin:6px 0;line-height:1.5;}
+.tip{background:var(--teal-bg);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--teal);margin:6px 0;line-height:1.5;}
+
+/* INLINE ELEMENTS */
+.click{display:inline-block;background:var(--purple-bg);color:var(--purple);border:0.5px solid var(--purple-bd);border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;}
+.kbd{display:inline-block;background:var(--bg);border:0.5px solid var(--border);border-radius:4px;padding:1px 7px;font-size:12px;font-family:monospace;color:var(--text);}
+.look{display:inline-block;background:var(--amber-bg);color:var(--amber);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;}
+.val{display:inline-block;background:var(--surface);border:0.5px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px;font-family:monospace;color:var(--text);}
+
+/* SCREENSHOT PLACEHOLDER */
+.screen-hint{border:0.5px dashed var(--border);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:12px;color:var(--muted);text-align:center;}
+
+/* PROGRESS */
+.progress-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;}
+.prog-item{font-size:11px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--border);color:var(--muted);}
+.prog-item.done{background:var(--green-bg);color:var(--green);border-color:var(--green-bd);}
+.prog-item.current{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd);font-weight:600;}
+
+/* CHECKLIST */
+.cl{list-style:none;padding:0;margin:8px 0;}
+.cl li{font-size:13px;padding:7px 0;border-bottom:0.5px solid var(--border);display:flex;gap:10px;line-height:1.5;}
+.cl li:last-child{border-bottom:none;}
+.chk{width:18px;height:18px;border:0.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;}
+
+/* DIVIDER */
+.div{display:flex;align-items:center;gap:8px;margin:18px 0 12px;}
+.div-line{flex:1;height:0.5px;background:var(--border);}
+.div-text{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:env(safe-area-inset-bottom,0px);left:0;right:0;background:var(--surface);border-top:0.5px solid var(--border);display:flex;z-index:100;}
+.bnav-btn{flex:1;padding:8px 2px 10px;text-align:center;font-size:9px;color:var(--muted);cursor:pointer;border:none;background:transparent;line-height:1.3;}
+.bnav-btn.active{color:var(--purple);}
+.bicon{font-size:17px;display:block;margin-bottom:1px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">🎨 QEngine in Figma — Click-by-Click Guide</div>
+  <div class="tabs">
+    <div class="tab active" onclick="go('before')">Before start</div>
+    <div class="tab" onclick="go('file')">File setup</div>
+    <div class="tab" onclick="go('shell')">Sidebar+Bar</div>
+    <div class="tab" onclick="go('s1')">Login</div>
+    <div class="tab" onclick="go('s2')">Dashboard</div>
+    <div class="tab" onclick="go('s3')">Zia AI</div>
+    <div class="tab" onclick="go('s4')">Test Builder</div>
+    <div class="tab" onclick="go('s5')">Live Run</div>
+    <div class="tab" onclick="go('s6')">Self-Heal</div>
+    <div class="tab" onclick="go('s7')">Results</div>
+    <div class="tab" onclick="go('s8')">Integrations</div>
+    <div class="tab" onclick="go('share')">Share</div>
+  </div>
+</div>
+
+<!-- ═══════════════ BEFORE START ═══════════════ -->
+<div id="tab-before" class="panel active">
+  <h1>Read this before opening Figma</h1>
+  <p>This guide tells you exactly where to look, what to click, and what to type — every single step. Nothing is assumed.</p>
+
+  <div class="tip">📱 Keep this page open on your phone the whole time. Every time you need to do something in Figma on your laptop, look here first.</div>
+
+  <h2>What Figma looks like when you open it</h2>
+
+  <div class="action">
+    <div class="action-head">
+      <div class="action-num n-g">👁</div>
+      <div class="action-title">The 4 areas of the Figma screen you need to know</div>
+    </div>
+    <div class="action-body">
+      <div class="where">🔵 TOP BAR — runs across the very top. Has the file name, share button, and play button (present mode)</div>
+      <div class="where">🔵 LEFT PANEL — thin panel on the far left. Shows your layers (all the elements in your design)</div>
+      <div class="where">🔵 CANVAS — the big white/grey area in the middle. This is where you draw everything</div>
+      <div class="where">🔵 RIGHT PANEL — panel on the far right. This is where you change colours, sizes, fonts, borders. VERY important — you will use this constantly</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head">
+      <div class="action-num n-g">👁</div>
+      <div class="action-title">The toolbar — the small row of icons just above the canvas</div>
+    </div>
+    <div class="action-body">
+      From left to right you will see these icons:<br><br>
+      <span class="click">↖ cursor</span> — select/move things (press <span class="kbd">V</span>)<br><br>
+      <span class="click">⬜ rectangle</span> — draw rectangles (press <span class="kbd">R</span>)<br><br>
+      <span class="click">T text</span> — add text (press <span class="kbd">T</span>)<br><br>
+      <span class="click">⬛ frame</span> — draw a frame/screen (press <span class="kbd">F</span>)<br><br>
+      <div class="tip">👆 You will use R, T, and F the most. Just press the letter on your keyboard — you do not need to click the icon.</div>
+    </div>
+  </div>
+
+  <h2>The 6 keyboard shortcuts you must memorise</h2>
+  <div class="action">
+    <div class="action-body">
+      <span class="kbd">R</span> → Draw a rectangle (use this for EVERYTHING — buttons, cards, sidebars, inputs)<br><br>
+      <span class="kbd">T</span> → Add text anywhere<br><br>
+      <span class="kbd">F</span> → Draw a new screen frame<br><br>
+      <span class="kbd">V</span> → Switch back to the select/move tool (use this after drawing)<br><br>
+      <span class="kbd">Ctrl + D</span> → Duplicate whatever you have selected (copy in place)<br><br>
+      <span class="kbd">Ctrl + Z</span> → Undo (use this whenever you make a mistake)<br><br>
+      <div class="warn">⚠️ After pressing R or T to draw, always press V to go back to the select tool. Otherwise you will keep drawing new things by accident.</div>
+    </div>
+  </div>
+
+  <h2>What you will build — 8 screens</h2>
+  <div class="action">
+    <div class="action-body">
+      <div class="progress-row">
+        <div class="prog-item">1 — Login</div>
+        <div class="prog-item">2 — Dashboard</div>
+        <div class="prog-item">3 — Zia AI</div>
+        <div class="prog-item">4 — Test Builder</div>
+        <div class="prog-item">5 — Live Run</div>
+        <div class="prog-item">6 — Self-Healing</div>
+        <div class="prog-item">7 — Results</div>
+        <div class="prog-item">8 — Integrations</div>
+      </div>
+      Each screen takes about 25–30 minutes. With a collaborator splitting the work: done in one day.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FILE SETUP ═══════════════ -->
+<div id="tab-file" class="panel">
+  <h1>File setup</h1>
+  <p>Do this before drawing anything. Takes about 15 minutes.</p>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Create the file</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">1</div><div class="action-title">Go to figma.com and sign in</div></div>
+    <div class="action-body">
+      Open your browser → go to <strong>figma.com</strong> → sign in with your account.<br><br>
+      You will land on your Figma home page — a grid of your files.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">2</div><div class="action-title">Create a new design file</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the top-right of your home page</div>
+      <div class="what">✅ Click the button that says <span class="click">+ New design file</span></div>
+      A new blank file opens. The canvas is a dark grey. You will see a white area — that is your workspace.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">3</div><div class="action-title">Rename your file</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the very top centre of the screen — you will see the text "Untitled"</div>
+      <div class="what">✅ Double-click on the word "Untitled"</div>
+      <div class="type">Type: Zoho QEngine — UI System Design</div>
+      <div class="what">✅ Press Enter</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">4</div><div class="action-title">Rename Page 1</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the BOTTOM of the screen — you will see a tab that says "Page 1"</div>
+      <div class="what">✅ Double-click on "Page 1"</div>
+      <div class="type">Type: All Screens</div>
+      <div class="what">✅ Press Enter</div>
+      <div class="warn">⚠️ Do NOT click the + button to add more pages. Free Figma allows only 3 pages. All 8 screens go on this one page as separate frames.</div>
+    </div>
+  </div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Set up your first frame (screen)</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">5</div><div class="action-title">Draw your first frame — this will be Screen 1 (Login)</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">F</span> on your keyboard</div>
+      Your cursor changes to a crosshair (+).<br><br>
+      <div class="what">✅ Click and drag anywhere on the canvas to draw a rectangle</div>
+      Do not worry about the size yet — you will fix it in the next step.<br><br>
+      <div class="where">👀 Look at the RIGHT PANEL — at the very top you will see W (width) and H (height) fields</div>
+      <div class="what">✅ Click the W field → delete the number → type <span class="val">1440</span> → press Tab</div>
+      <div class="what">✅ Click the H field → delete the number → type <span class="val">900</span> → press Enter</div>
+      <div class="tip">💡 1440×900 is a standard laptop screen size. All 8 of your screens will be this exact size.</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">6</div><div class="action-title">Set the frame background colour</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the RIGHT PANEL — scroll down a little — find the section called "Fill"</div>
+      <div class="what">✅ Click the colour swatch (the coloured square) next to "Fill"</div>
+      A colour picker opens.<br><br>
+      <div class="where">👀 At the bottom of the colour picker you will see a text field showing a hex code like "FFFFFF"</div>
+      <div class="what">✅ Click that hex field → select all the text → type <span class="val">F9F8F6</span> → press Enter</div>
+      <div class="what">✅ Press <span class="kbd">Escape</span> to close the colour picker</div>
+      The frame background is now a very light off-white. Good.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">7</div><div class="action-title">Name this frame "Screen 1 — Login"</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the LEFT PANEL — you will see "Frame 1" listed there</div>
+      <div class="what">✅ Double-click "Frame 1" in the left panel</div>
+      <div class="type">Type: Screen 1 — Login</div>
+      <div class="what">✅ Press Enter</div>
+      <div class="tip">💡 Naming your frames keeps everything organised. You will name each of the 8 screens the same way.</div>
+    </div>
+  </div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Set up your colour styles (do once, use everywhere)</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">8</div><div class="action-title">Open the Local Styles panel</div></div>
+    <div class="action-body">
+      <div class="where">👀 Look at the RIGHT PANEL — make sure nothing is selected on the canvas (press <span class="kbd">Escape</span> first)</div>
+      <div class="where">👀 You will see a section called "Local styles" in the right panel</div>
+      <div class="what">✅ Click the <span class="click">+</span> button next to "Local styles"</div>
+      <div class="what">✅ A small menu appears — click <span class="click">Colour</span></div>
+      A colour style editor opens.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">9</div><div class="action-title">Add these 6 colour styles — one by one</div></div>
+    <div class="action-body">
+      For each one: click the hex field → type the hex → press Enter → type the name → press Enter → click <span class="click">+ Add</span> again for the next one.<br><br>
+      <div class="type">
+        Name: Brand/Purple &nbsp;&nbsp; Hex: 534AB7<br>
+        Name: BG/Page &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hex: F9F8F6<br>
+        Name: BG/Surface &nbsp;&nbsp;&nbsp;&nbsp; Hex: FFFFFF<br>
+        Name: BG/Sidebar &nbsp;&nbsp;&nbsp;&nbsp; Hex: 1A1A18<br>
+        Name: Text/Primary &nbsp;&nbsp; Hex: 1A1A18<br>
+        Name: Text/Muted &nbsp;&nbsp;&nbsp;&nbsp; Hex: 6B6960<br>
+        Name: Border &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hex: E4E2DB<br>
+        Name: State/Green &nbsp;&nbsp;&nbsp; Hex: 3B6D11<br>
+        Name: State/Red &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hex: A32D2D
+      </div>
+      <div class="tip">💡 Once these are saved, to apply any colour: select a rectangle → click Fill swatch → click the 4-square grid icon → pick your style name. Much faster than typing hex codes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SIDEBAR + TOPBAR ═══════════════ -->
+<div id="tab-shell" class="panel">
+  <h1>Build the sidebar + top bar</h1>
+  <p>Build these once. Copy them into every screen. This is the shell that wraps all your screens.</p>
+
+  <div class="tip">👆 You are still working inside "Screen 1 — Login" frame for now. Click on the frame on your canvas to make sure it is selected before starting.</div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Left sidebar — dark navigation</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">1</div><div class="action-title">Draw the sidebar background</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> to draw a rectangle</div>
+      <div class="what">✅ Click and drag inside the frame — draw a tall rectangle on the LEFT side</div>
+      <div class="what">✅ Press <span class="kbd">V</span> to go back to select tool</div>
+      <div class="where">👀 Look at RIGHT PANEL — set exact size:</div>
+      <div class="type">W: 220 &nbsp;&nbsp; H: 900 &nbsp;&nbsp; X: 0 &nbsp;&nbsp; Y: 0</div>
+      (X and Y are position fields — also in the right panel)<br><br>
+      <div class="where">👀 Right panel → Fill section → click the colour swatch</div>
+      <div class="type">Hex: 1A1A18</div>
+      Press Enter. The sidebar is now dark/black.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">2</div><div class="action-title">Add the QEngine logo area at top of sidebar</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a rectangle inside the top of the sidebar</div>
+      <div class="type">W: 180 &nbsp;&nbsp; H: 48 &nbsp;&nbsp; X: 20 &nbsp;&nbsp; Y: 16</div>
+      Fill colour: <span class="val">534AB7</span> (purple)<br><br>
+      In right panel → find <span class="look">Corner radius</span> (looks like a rounded corner icon, top right of the design panel) → type <span class="val">8</span><br><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside that purple rectangle → type: <strong>QEngine</strong></div>
+      <div class="where">👀 Right panel → font size field → type <span class="val">16</span> → font weight → click → choose <span class="val">Bold</span> → colour → set to <span class="val">FFFFFF</span> (white)</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">3</div><div class="action-title">Add navigation menu items</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside the sidebar below the logo → type the first menu item</div>
+      Do this 7 times for each nav item. Place them going downward, each about 52px below the previous one:<br><br>
+      <div class="type">
+        Y: 100 → 🏠  Home<br>
+        Y: 152 → 📁  Projects<br>
+        Y: 204 → 🧪  Test Cases<br>
+        Y: 256 → ▶   Test Runs<br>
+        Y: 308 → 📊  Reports<br>
+        Y: 360 → 🔗  Integrations<br>
+        Y: 412 → ⚙   Settings
+      </div>
+      For all nav text: font size <span class="val">14</span>, colour <span class="val">FFFFFF</span> (white), X position <span class="val">24</span><br><br>
+      <div class="tip">💡 To speed this up: type the first item → press <span class="kbd">V</span> → press <span class="kbd">Ctrl+D</span> to duplicate it → move the duplicate down → double-click it → change the text. Repeat.</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">4</div><div class="action-title">Add the active highlight on "Home"</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a rectangle over the "Home" row</div>
+      <div class="type">W: 220 &nbsp;&nbsp; H: 44 &nbsp;&nbsp; X: 0 &nbsp;&nbsp; Y: 88</div>
+      Fill: <span class="val">534AB7</span> → then in the right panel find <span class="look">Opacity</span> (top right, says 100%) → change to <span class="val">20</span><br><br>
+      Now draw a thin vertical bar on the left edge:<br>
+      <div class="type">W: 3 &nbsp;&nbsp; H: 44 &nbsp;&nbsp; X: 0 &nbsp;&nbsp; Y: 88</div>
+      Fill: <span class="val">534AB7</span> (solid, 100% opacity)<br><br>
+      <div class="tip">💡 You will change which item is "active" on each screen by moving this highlight rectangle. For now leave it on Home.</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">5</div><div class="action-title">Group the entire sidebar</div></div>
+    <div class="action-body">
+      <div class="what">✅ Click on the dark sidebar background rectangle</div>
+      <div class="what">✅ Hold <span class="kbd">Shift</span> and click every other element inside the sidebar (logo box, logo text, all nav items, highlight)</div>
+      <div class="what">✅ Press <span class="kbd">Ctrl + G</span> to group them all</div>
+      <div class="where">👀 Left panel — you will see "Group 1" appear</div>
+      <div class="what">✅ Double-click "Group 1" in the left panel → rename it to: <strong>Sidebar</strong> → press Enter</div>
+    </div>
+  </div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Top bar</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">6</div><div class="action-title">Draw the top bar background</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a rectangle at the top of the frame, to the right of the sidebar</div>
+      <div class="type">W: 1220 &nbsp;&nbsp; H: 60 &nbsp;&nbsp; X: 220 &nbsp;&nbsp; Y: 0</div>
+      Fill: <span class="val">FFFFFF</span><br><br>
+      Now add a bottom border line:<br>
+      <div class="where">👀 Right panel → scroll down → find <span class="look">Stroke</span> section → click the <span class="click">+</span> button next to Stroke</div>
+      A stroke (border) is added. Click the colour swatch next to it → hex: <span class="val">E4E2DB</span><br>
+      <div class="where">👀 Right panel → Stroke → find the <span class="look">position</span> dropdown → change to "Inside"</div>
+      <div class="where">👀 Right panel → Stroke → find the <span class="look">weight</span> field → type <span class="val">1</span></div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">7</div><div class="action-title">Add page title text in top bar</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside the top bar on the left side</div>
+      <div class="type">Type: Dashboard</div>
+      (You will change this per screen)<br><br>
+      <div class="type">X: 240 &nbsp;&nbsp; Y: 18 &nbsp;&nbsp; Font size: 18 &nbsp;&nbsp; Weight: Bold &nbsp;&nbsp; Colour: 1A1A18</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">8</div><div class="action-title">Add user avatar circle in top bar</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a small square → then make it a circle:</div>
+      <div class="type">W: 36 &nbsp;&nbsp; H: 36 &nbsp;&nbsp; X: 1364 &nbsp;&nbsp; Y: 12</div>
+      Fill: <span class="val">EEEDFE</span><br>
+      Corner radius: <span class="val">999</span> (this makes it a perfect circle)<br><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside the circle → type: <strong>SQ</strong></div>
+      Font size: <span class="val">12</span>, colour: <span class="val">534AB7</span>, Bold
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">9</div><div class="action-title">Group the top bar and name it</div></div>
+    <div class="action-body">
+      <div class="what">✅ Select all top bar elements (hold Shift and click each one)</div>
+      <div class="what">✅ Press <span class="kbd">Ctrl + G</span></div>
+      <div class="what">✅ Rename in left panel to: <strong>Top Bar</strong></div>
+      <div class="tip">🎉 Setup complete! Your Sidebar and Top Bar groups are ready to copy into every screen. Now build the 8 screens.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCREEN 1 — LOGIN ═══════════════ -->
+<div id="tab-s1" class="panel">
+  <h1>Screen 1 — Login page</h1>
+  <p>No sidebar on this screen. It is a centred card on a dark background.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">1</div><div class="action-title">Change the frame background to dark</div></div>
+    <div class="action-body">
+      <div class="what">✅ Click on the frame border (the grey outline around the whole screen) to select the frame itself</div>
+      <div class="where">👀 Right panel → Fill → click colour swatch → hex: <span class="val">1A1A18</span></div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">2</div><div class="action-title">Draw the white login card in the centre</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a rectangle roughly in the centre of the frame</div>
+      <div class="type">W: 480 &nbsp;&nbsp; H: 520 &nbsp;&nbsp; X: 480 &nbsp;&nbsp; Y: 190</div>
+      Fill: <span class="val">FFFFFF</span><br>
+      Corner radius: <span class="val">16</span><br><br>
+      Add shadow: <div class="where">👀 Right panel → scroll to bottom → Effects section → click <span class="click">+</span> → choose "Drop shadow"</div>
+      Click the shadow name to open settings → X: <span class="val">0</span>, Y: <span class="val">8</span>, Blur: <span class="val">24</span>, Spread: <span class="val">0</span>, Colour: <span class="val">000000</span> at 12% opacity
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">3</div><div class="action-title">Add content inside the card — top to bottom</div></div>
+    <div class="action-body">
+      <strong>Logo text:</strong><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside the card near the top</div>
+      <div class="type">Type: QEngine &nbsp;&nbsp; X: 580 &nbsp;&nbsp; Y: 220 &nbsp;&nbsp; Size: 28 &nbsp;&nbsp; Bold &nbsp;&nbsp; Colour: 534AB7</div><br>
+
+      <strong>Subtitle:</strong><br>
+      <div class="type">Type: Sign in to your workspace &nbsp;&nbsp; X: 540 &nbsp;&nbsp; Y: 265 &nbsp;&nbsp; Size: 14 &nbsp;&nbsp; Colour: 6B6960</div><br>
+
+      <strong>Email input box:</strong><br>
+      <div class="what">✅ Press <span class="kbd">R</span> → draw inside the card</div>
+      <div class="type">W: 400 &nbsp;&nbsp; H: 44 &nbsp;&nbsp; X: 520 &nbsp;&nbsp; Y: 310</div>
+      Fill: <span class="val">F9F8F6</span> → Stroke: <span class="val">E4E2DB</span> weight 1 → Corner radius: <span class="val">8</span><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside → type: <strong>Email address</strong> → colour: <span class="val">6B6960</span> → size: 13</div><br>
+
+      <strong>Password input box:</strong><br>
+      <div class="what">✅ Select the email box → press <span class="kbd">Ctrl + D</span> to duplicate</div>
+      <div class="type">Move duplicate to Y: 370</div>
+      Double-click the text inside → change to: <strong>Password</strong><br><br>
+
+      <strong>Sign in button:</strong><br>
+      <div class="type">W: 400 &nbsp;&nbsp; H: 48 &nbsp;&nbsp; X: 520 &nbsp;&nbsp; Y: 430</div>
+      Fill: <span class="val">534AB7</span> → Corner radius: <span class="val">8</span><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside → type: <strong>Sign in</strong> → colour: <span class="val">FFFFFF</span> → size: 15 → Bold</div><br>
+
+      <strong>Google login button:</strong><br>
+      <div class="type">W: 400 &nbsp;&nbsp; H: 48 &nbsp;&nbsp; X: 520 &nbsp;&nbsp; Y: 494</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">8</span><br>
+      Text inside: <strong>G &nbsp; Continue with Google</strong> → colour: <span class="val">1A1A18</span> → size: 14<br><br>
+
+      <strong>Bottom link:</strong><br>
+      <div class="type">Type: New to QEngine? Sign up &nbsp;&nbsp; X: 580 &nbsp;&nbsp; Y: 560 &nbsp;&nbsp; Size: 13 &nbsp;&nbsp; Colour: 534AB7</div>
+    </div>
+  </div>
+
+  <div class="tip">✅ Screen 1 done. Now create Screen 2. Press <span class="kbd">F</span> → draw a new 1440×900 frame to the right of Screen 1 → name it "Screen 2 — Dashboard" → copy your Sidebar and Top Bar groups into it.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 2 — DASHBOARD ═══════════════ -->
+<div id="tab-s2" class="panel">
+  <h1>Screen 2 — Home Dashboard</h1>
+  <p>First copy Sidebar + Top Bar into this frame, then build the content below.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">1</div><div class="action-title">Copy Sidebar and Top Bar into this frame</div></div>
+    <div class="action-body">
+      <div class="what">✅ Click the "Sidebar" group in the left panel → press <span class="kbd">Ctrl + C</span></div>
+      <div class="what">✅ Click on the Screen 2 frame → press <span class="kbd">Ctrl + V</span></div>
+      <div class="what">✅ In right panel → set X: <span class="val">0</span>, Y: <span class="val">0</span></div>
+      Repeat for the Top Bar group.<br><br>
+      Change the top bar title text: double-click it → change to <strong>Dashboard</strong>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">2</div><div class="action-title">Draw 3 KPI stat cards at the top</div></div>
+    <div class="action-body">
+      These are the 3 number cards showing pass rate, total runs, failures.<br><br>
+      <strong>Card 1 — Total Runs:</strong><br>
+      <div class="type">W: 310 &nbsp;&nbsp; H: 90 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 80</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br>
+      Add text inside: <strong>247</strong> → size: 28, Bold, colour: <span class="val">1A1A18</span>, X: 260, Y: 90<br>
+      Add text below: <strong>Total test runs today</strong> → size: 12, colour: <span class="val">6B6960</span>, X: 260, Y: 128<br><br>
+
+      <strong>Card 2 — Pass Rate:</strong><br>
+      <div class="what">✅ Select Card 1 → press <span class="kbd">Ctrl + D</span> → move to X: <span class="val">566</span></div>
+      Change big number to: <strong>91%</strong> → colour: <span class="val">3B6D11</span> (green)<br>
+      Change label to: <strong>Pass rate this week</strong><br><br>
+
+      <strong>Card 3 — Failures:</strong><br>
+      <div class="what">✅ Duplicate again → move to X: <span class="val">892</span></div>
+      Change number to: <strong>6</strong> → colour: <span class="val">A32D2D</span> (red)<br>
+      Change label to: <strong>Failures today</strong>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">3</div><div class="action-title">Add "Your Projects" section heading</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">T</span> → click on canvas</div>
+      <div class="type">Type: Your Projects &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 196 &nbsp;&nbsp; Size: 16 &nbsp;&nbsp; Bold &nbsp;&nbsp; Colour: 1A1A18</div><br>
+
+      <strong>+ New Project button:</strong><br>
+      <div class="type">W: 140 &nbsp;&nbsp; H: 36 &nbsp;&nbsp; X: 1260 &nbsp;&nbsp; Y: 190</div>
+      Fill: <span class="val">534AB7</span> → Corner radius: <span class="val">8</span><br>
+      Text inside: <strong>+ New Project</strong> → colour: <span class="val">FFFFFF</span> → size: 13
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">4</div><div class="action-title">Draw 3 project cards</div></div>
+    <div class="action-body">
+      <strong>Card 1:</strong><br>
+      <div class="type">W: 360 &nbsp;&nbsp; H: 130 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 236</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+      Inside add:<br>
+      Text: <strong>Google Search — Web</strong> → size: 14, Bold, X: 258, Y: 248<br><br>
+      Platform badge (small coloured pill):<br>
+      <div class="type">W: 44 &nbsp;&nbsp; H: 22 &nbsp;&nbsp; X: 258 &nbsp;&nbsp; Y: 272</div>
+      Fill: <span class="val">EAF3DE</span> → Corner radius: <span class="val">20</span><br>
+      Text inside: <strong>Web</strong> → size: 11, colour: <span class="val">3B6D11</span><br><br>
+      Status text below: <strong>Last run: 2h ago · 94% pass</strong> → size: 12, colour: <span class="val">6B6960</span>, Y: 300<br><br>
+      Green dot (pass indicator): Draw circle 10×10, fill <span class="val">3B6D11</span>, X: 570, Y: 252<br><br>
+      <div class="what">✅ Duplicate Card 1 twice → place at X: <span class="val">616</span> and X: <span class="val">992</span></div>
+      Card 2: change title to <strong>QEngine Mobile</strong>, badge text to <strong>iOS</strong>, status to <strong>Last run: 1h ago · 88% pass</strong><br>
+      Card 3: change title to <strong>Payment API Suite</strong>, badge to <strong>API</strong>, dot colour to <span class="val">A32D2D</span> (red — failure), status to <strong>Last run: 30m ago · 76% pass</strong>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">5</div><div class="action-title">Add a recent runs table at the bottom</div></div>
+    <div class="action-body">
+      <div class="type">W: 1160 &nbsp;&nbsp; H: 220 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 400</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+      Heading inside: <strong>Recent Test Runs</strong> → size: 14, Bold, X: 258, Y: 412<br><br>
+      Column headers (draw a row of text labels):<br>
+      <div class="type">Suite Name &nbsp;|&nbsp; Platform &nbsp;|&nbsp; Status &nbsp;|&nbsp; Time &nbsp;|&nbsp; Duration</div>
+      Size: 12, colour: <span class="val">6B6960</span>, Y: 440<br><br>
+      Draw a thin line below headers: W: 1120, H: 1, fill: <span class="val">E4E2DB</span>, X: 260, Y: 455<br><br>
+      Add 3 data rows of text below, each row Y: 468, 494, 520:<br>
+      <div class="type">
+        Google Search Suite &nbsp;|&nbsp; Web &nbsp;|&nbsp; ✅ PASS &nbsp;|&nbsp; 10:42 AM &nbsp;|&nbsp; 3m 24s<br>
+        Mobile Login Flow &nbsp;&nbsp;&nbsp;|&nbsp; iOS &nbsp;|&nbsp; ❌ FAIL &nbsp;|&nbsp; 10:15 AM &nbsp;|&nbsp; 1m 52s<br>
+        Payment API Tests &nbsp;&nbsp;&nbsp;|&nbsp; API &nbsp;|&nbsp; ✅ PASS &nbsp;|&nbsp; 09:58 AM &nbsp;|&nbsp; 0m 48s
+      </div>
+    </div>
+  </div>
+  <div class="tip">✅ Screen 2 done. Create Screen 3 frame → name it "Screen 3 — Zia AI" → copy Sidebar + Top Bar in.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 3 — ZIA AI ═══════════════ -->
+<div id="tab-s3" class="panel">
+  <h1>Screen 3 — Zia AI Test Generator</h1>
+  <p>This is the most important screen for leadership — it shows the AI capability. Take your time here.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">1</div><div class="action-title">Setup — copy shell + update active nav</div></div>
+    <div class="action-body">
+      Copy Sidebar + Top Bar in.<br>
+      Top bar title: <strong>Generate Test Cases — Zia AI</strong><br>
+      Move the active highlight in the sidebar to "Test Cases" row:<br>
+      <div class="what">✅ In left panel, expand the Sidebar group → find the highlight rectangle → change Y to: <span class="val">204</span></div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">2</div><div class="action-title">Draw the left input panel</div></div>
+    <div class="action-body">
+      <div class="type">W: 700 &nbsp;&nbsp; H: 760 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 80</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">12</span><br><br>
+
+      Heading: <strong>What do you want to test?</strong><br>
+      <div class="type">X: 260 &nbsp;&nbsp; Y: 100 &nbsp;&nbsp; Size: 18 &nbsp;&nbsp; Bold &nbsp;&nbsp; Colour: 1A1A18</div><br>
+
+      Sub text: <strong>Zia AI will generate test cases automatically</strong><br>
+      <div class="type">X: 260 &nbsp;&nbsp; Y: 130 &nbsp;&nbsp; Size: 13 &nbsp;&nbsp; Colour: 6B6960</div><br>
+
+      Text area box:<br>
+      <div class="type">W: 640 &nbsp;&nbsp; H: 160 &nbsp;&nbsp; X: 260 &nbsp;&nbsp; Y: 158</div>
+      Fill: <span class="val">F9F8F6</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">8</span><br>
+      Placeholder text inside: <strong>Describe the feature or paste your requirements here...</strong><br>
+      Size: 13, colour: <span class="val">6B6960</span>, X: 272, Y: 170
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">3</div><div class="action-title">Add "OR upload" section with 4 upload option cards</div></div>
+    <div class="action-body">
+      Divider text: <strong>OR upload any of these</strong><br>
+      <div class="type">X: 420 &nbsp;&nbsp; Y: 336 &nbsp;&nbsp; Size: 13 &nbsp;&nbsp; Colour: 6B6960</div><br>
+
+      Now draw 4 upload cards in a 2×2 grid. Each card:<br>
+      <div class="type">W: 308 &nbsp;&nbsp; H: 90 &nbsp;&nbsp; Corner radius: 8</div>
+      Fill: <span class="val">F9F8F6</span> → Stroke style: DASHED → Stroke colour: <span class="val">E4E2DB</span><br><br>
+      <div class="where">👀 To make dashed stroke: right panel → Stroke → click the 3 dots (...) next to stroke → choose "Dash"</div><br>
+
+      Card positions:<br>
+      <div class="type">
+        Card 1: X: 260 &nbsp; Y: 358 → 📄 PRD Document<br>
+        Card 2: X: 580 &nbsp; Y: 358 → 🎨 Figma Images<br>
+        Card 3: X: 260 &nbsp; Y: 458 → 📋 User Stories<br>
+        Card 4: X: 580 &nbsp; Y: 458 → 📎 Other Files
+      </div>
+      For each card: add an emoji + bold title (size 13) + sub label below in grey (size 12, colour: 6B6960)<br><br>
+
+      Generate button at bottom:<br>
+      <div class="type">W: 640 &nbsp;&nbsp; H: 52 &nbsp;&nbsp; X: 260 &nbsp;&nbsp; Y: 568</div>
+      Fill: <span class="val">534AB7</span> → Corner radius: <span class="val">8</span><br>
+      Text: <strong>✨ Generate Test Cases with Zia</strong> → colour: <span class="val">FFFFFF</span> → size: 15 → Bold
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">4</div><div class="action-title">Draw the right output panel</div></div>
+    <div class="action-body">
+      <div class="type">W: 420 &nbsp;&nbsp; H: 760 &nbsp;&nbsp; X: 980 &nbsp;&nbsp; Y: 80</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">12</span><br><br>
+
+      Heading: <strong>Generated Test Cases</strong> → size: 14, Bold, X: 998, Y: 100<br>
+      Sub: <strong>12 test cases generated</strong> → size: 13, colour: <span class="val">3B6D11</span>, X: 998, Y: 124<br><br>
+
+      Draw 4 test case rows inside. Each row:<br>
+      <div class="type">W: 380 &nbsp;&nbsp; H: 60 &nbsp;&nbsp; X: 998</div>
+      Fill: <span class="val">F9F8F6</span> → Corner radius: <span class="val">6</span><br>
+      Y positions: 148, 218, 288, 358<br><br>
+
+      Inside each row add text:<br>
+      <div class="type">
+        Row 1: TC-001: Verify login with valid credentials<br>
+        Row 2: TC-002: Verify login with invalid password<br>
+        Row 3: TC-003: Verify forgot password flow<br>
+        Row 4: TC-004: Verify Google SSO login
+      </div>
+      Size: 12, colour: 1A1A18<br><br>
+
+      Add a green "Ready" badge on the right of each row:<br>
+      Small rectangle W: 50, H: 20, fill: <span class="val">EAF3DE</span>, Corner radius: 20<br>
+      Text "Ready" → size: 11, colour: <span class="val">3B6D11</span><br><br>
+
+      Bottom buttons:<br>
+      "Add to Suite" button → W: 180, H: 40, fill: <span class="val">534AB7</span>, text white, X: 998, Y: 436<br>
+      "Export all" button → W: 180, H: 40, fill: white, Stroke: <span class="val">534AB7</span>, text: <span class="val">534AB7</span>, X: 1194, Y: 436
+    </div>
+  </div>
+  <div class="tip">✅ Screen 3 done — this is your most impressive screen for leadership. Now move to Screen 4.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 4 — TEST BUILDER ═══════════════ -->
+<div id="tab-s4" class="panel">
+  <h1>Screen 4 — Test Case Builder</h1>
+  <p>Shows the editor with No-code / Low-code / Pro-code toggle and step list.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">1</div><div class="action-title">Setup + editor mode toggle bar</div></div>
+    <div class="action-body">
+      Copy Sidebar + Top Bar. Title: <strong>TC-001: Verify login with valid credentials</strong>. Active nav: Test Cases (Y: 204).<br><br>
+      Draw 3 mode toggle pills below the top bar:<br>
+      Each pill: W: 150, H: 36, Corner radius: 20<br><br>
+      <div class="type">
+        Pill 1 "No-code": X: 240, Y: 76. Fill: 534AB7, text white — this is ACTIVE<br>
+        Pill 2 "Low-code": X: 400, Y: 76. Fill: F9F8F6, text: 6B6960<br>
+        Pill 3 "Pro-code": X: 560, Y: 76. Fill: F9F8F6, text: 6B6960
+      </div>
+      "✨ Generate with AI" button on right: W: 180, H: 36, fill: <span class="val">EEEDFE</span>, Stroke: <span class="val">534AB7</span>, text: <span class="val">534AB7</span>, X: 1180, Y: 76
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">2</div><div class="action-title">Draw the step editor panel (left)</div></div>
+    <div class="action-body">
+      <div class="type">W: 760 &nbsp;&nbsp; H: 720 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 128</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">12</span><br><br>
+
+      Draw 5 step rows inside. Each row:<br>
+      <div class="type">W: 720 &nbsp;&nbsp; H: 52 &nbsp;&nbsp; X: 258</div>
+      Fill: <span class="val">F9F8F6</span> → Corner radius: <span class="val">6</span><br>
+      Y positions: 148, 210, 272, 334, 396<br><br>
+
+      Inside each step row (left to right):<br>
+      1. Drag handle: text "⠿" → size: 16, colour: 6B6960<br>
+      2. Step number circle: W: 24, H: 24, fill: EEEDFE, corner: 999 → text "1" (purple)<br>
+      3. Step text (see below)<br>
+      4. Action badge on right → small rounded rect, fill: EAF3DE, text in green<br>
+      5. Delete × on far right → text "×", colour: 6B6960<br><br>
+
+      Step texts:<br>
+      <div class="type">
+        Step 1: Navigate to login page — badge: "Navigate"<br>
+        Step 2: Enter email address — badge: "Type"<br>
+        Step 3: Enter password — badge: "Type"<br>
+        Step 4: Click Sign in button — badge: "Click"<br>
+        Step 5: Verify dashboard loads — badge: "Assert"
+      </div><br>
+
+      "+ Add step" text at bottom: X: 268, Y: 464, size: 13, colour: <span class="val">534AB7</span>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">3</div><div class="action-title">Draw the assertion panel (right)</div></div>
+    <div class="action-body">
+      <div class="type">W: 380 &nbsp;&nbsp; H: 720 &nbsp;&nbsp; X: 1020 &nbsp;&nbsp; Y: 128</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">12</span><br><br>
+
+      Heading: <strong>Assertions</strong> → size: 14, Bold, X: 1038, Y: 148<br><br>
+
+      3 assertion rows, each with:<br>
+      "Expected:" label → input box rectangle → "Actual:" label → result placeholder<br><br>
+      <div class="type">
+        Row 1 Y:180: Expected: "Dashboard loads" → Actual: "Run to see"<br>
+        Row 2 Y:240: Expected: "URL contains /home" → Actual: "Run to see"<br>
+        Row 3 Y:300: Expected: "Welcome text visible" → Actual: "Run to see"
+      </div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-p">4</div><div class="action-title">Bottom action bar</div></div>
+    <div class="action-body">
+      <div class="type">W: 1180 &nbsp;&nbsp; H: 60 &nbsp;&nbsp; X: 220 &nbsp;&nbsp; Y: 840</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke top only: <span class="val">E4E2DB</span><br><br>
+      "Save draft" button → W: 120, H: 36, Stroke: <span class="val">534AB7</span>, text: <span class="val">534AB7</span>, fill: white, X: 240, Y: 852<br>
+      "Submit for review" → W: 160, H: 36, fill: white, Stroke: <span class="val">E4E2DB</span>, X: 1060, Y: 852<br>
+      "Publish" → W: 110, H: 36, fill: <span class="val">534AB7</span>, text white, X: 1230, Y: 852
+    </div>
+  </div>
+  <div class="tip">✅ Screen 4 done. Move to Screen 5 — Test Run.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 5 — LIVE RUN ═══════════════ -->
+<div id="tab-s5" class="panel">
+  <h1>Screen 5 — Live Test Run</h1>
+  <p>Shows tests running in real time — progress bars, status icons, dark log panel.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">1</div><div class="action-title">Run header strip</div></div>
+    <div class="action-body">
+      Copy shell. Title: <strong>Run #247 — Google Search Suite</strong>. Active nav: Test Runs (Y: 256).<br><br>
+      Header strip:<br>
+      <div class="type">W: 1180 &nbsp;&nbsp; H: 72 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 80</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+      Inside left to right:<br>
+      Mode pills: "Parallel" (fill: EAF3DE, text: 3B6D11) + "Sequential" (fill: F9F8F6, text: grey) → each W: 90, H: 30<br><br>
+      Progress bar background: W: 500, H: 8, fill: <span class="val">E4E2DB</span>, Corner radius: 4, X: 500, Y: 108<br>
+      Progress bar fill: W: 430, H: 8, fill: <span class="val">3B6D11</span>, Corner radius: 4, X: 500, Y: 108 (86% complete)<br><br>
+      "86% complete" text → size: 13, colour: 3B6D11, X: 1010, Y: 104<br>
+      Timer text: "00:03:42" → font: monospace, size: 13, colour: 6B6960, X: 1100, Y: 104<br>
+      Stop button: W: 90, H: 36, fill: <span class="val">A32D2D</span>, Corner radius: 8, text "⏹ Stop" white, X: 1300, Y: 98
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">2</div><div class="action-title">Test case status list</div></div>
+    <div class="action-body">
+      <div class="type">W: 1180 &nbsp;&nbsp; H: 320 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 168</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+
+      Draw 5 rows, each H: 48, W: 1140, X: 260. Y: 188, 236, 284, 332, 380<br>
+      Alternate fill: rows 1,3,5 → <span class="val">F9F8F6</span>. Rows 2,4 → <span class="val">FFFFFF</span><br><br>
+
+      Inside each row:<br>
+      <div class="type">
+        Row 1: ✅  TC-001: Navigate to homepage  |  0.8s  |  PASS (green badge)<br>
+        Row 2: ✅  TC-002: Enter search query     |  1.2s  |  PASS (green badge)<br>
+        Row 3: 🔄  TC-003: Verify results load    |  ...   |  RUNNING (amber badge)<br>
+        Row 4: ⏳  TC-004: Click first result     |  --    |  QUEUED (grey badge)<br>
+        Row 5: ❌  TC-005: Verify page title      |  2.1s  |  FAILED (red badge)
+      </div>
+      Status icon size: 16. Test name size: 13. Duration + badge size: 12.<br>
+      Badges: small rounded rectangles W: 65, H: 22, Corner radius: 20. Colours: green fill for PASS, amber for RUNNING, grey for QUEUED, red for FAILED.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">3</div><div class="action-title">Dark log stream panel</div></div>
+    <div class="action-body">
+      <div class="type">W: 1180 &nbsp;&nbsp; H: 220 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 504</div>
+      Fill: <span class="val">1A1A18</span> → Corner radius: <span class="val">10</span><br><br>
+      <div class="what">✅ Press <span class="kbd">T</span> → click inside → type the log lines below</div>
+      Font: change to monospace — in right panel → font → type "Courier" or "Roboto Mono"<br>
+      Size: 12, colour: <span class="val">97C459</span> (green), X: 258, Y: 516, line height: 1.8<br><br>
+      <div class="type">
+        [10:42:31] INFO  Starting test run #247 — parallel mode<br>
+        [10:42:32] PASS  TC-001: Navigate to homepage (0.8s)<br>
+        [10:42:33] PASS  TC-002: Enter search query (1.2s)<br>
+        [10:42:35] RUN   TC-003: Waiting for results...<br>
+        [10:42:36] FAIL  TC-005: Element not found — #page-title<br>
+        [10:42:36] INFO  AI Self-Healing triggered for TC-005
+      </div>
+    </div>
+  </div>
+  <div class="tip">✅ Screen 5 done. Screen 6 is the AI Self-Healing modal — built on top of Screen 5.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 6 — SELF HEALING ═══════════════ -->
+<div id="tab-s6" class="panel">
+  <h1>Screen 6 — AI Self-Healing</h1>
+  <p>This is a modal (popup) shown over Screen 5. Duplicate Screen 5 first, then add the modal on top.</p>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">1</div><div class="action-title">Duplicate Screen 5 to use as the base</div></div>
+    <div class="action-body">
+      <div class="what">✅ Click on the Screen 5 frame border to select the whole frame</div>
+      <div class="what">✅ Press <span class="kbd">Ctrl + D</span> to duplicate</div>
+      <div class="what">✅ Rename it in left panel: <strong>Screen 6 — AI Self-Healing</strong></div>
+      Move it to the right of Screen 5 on the canvas.
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">2</div><div class="action-title">Add a dark overlay over everything</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">R</span> → draw a rectangle that covers the ENTIRE frame</div>
+      <div class="type">W: 1440 &nbsp;&nbsp; H: 900 &nbsp;&nbsp; X: 0 &nbsp;&nbsp; Y: 0</div>
+      Fill: <span class="val">000000</span> → Opacity: <span class="val">45%</span> (find opacity in right panel top right, says 100%)<br><br>
+      <div class="where">👀 Left panel — drag this overlay rectangle to the TOP of the layer list so it sits above everything</div>
+      <div class="where">👀 To move a layer: click and drag it up/down in the left panel list</div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">3</div><div class="action-title">Draw the modal card in the centre</div></div>
+    <div class="action-body">
+      <div class="type">W: 760 &nbsp;&nbsp; H: 480 &nbsp;&nbsp; X: 340 &nbsp;&nbsp; Y: 210</div>
+      Fill: <span class="val">FFFFFF</span> → Corner radius: <span class="val">16</span><br><br>
+      Shadow: Effects → Drop shadow → X: 0, Y: 16, Blur: 48, colour: 000000 at 20%<br><br>
+
+      <strong>Amber warning banner at top of modal:</strong><br>
+      <div class="type">W: 760 &nbsp;&nbsp; H: 48 &nbsp;&nbsp; X: 340 &nbsp;&nbsp; Y: 210</div>
+      Fill: <span class="val">FAEEDA</span> → Corner radius top only: 16 (bottom: 0)<br>
+      Text: <strong>⚠️ AI Self-Healing activated — broken locator detected</strong><br>
+      Size: 13, colour: <span class="val">854F0B</span>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">4</div><div class="action-title">Add the locator diff (old vs new)</div></div>
+    <div class="action-body">
+      <strong>Left column heading:</strong> "Old locator (broken)" → size: 13, Bold, colour: <span class="val">A32D2D</span>, X: 360, Y: 278<br><br>
+      Left content box:<br>
+      <div class="type">W: 330 &nbsp;&nbsp; H: 56 &nbsp;&nbsp; X: 360 &nbsp;&nbsp; Y: 300</div>
+      Fill: <span class="val">FCEBEB</span> → Stroke: <span class="val">F09595</span> → Corner radius: 8<br>
+      Text inside: <strong>#related-searches</strong> → font monospace, size: 13, colour: <span class="val">A32D2D</span><br><br>
+
+      <strong>Right column heading:</strong> "New locator (AI suggested)" → colour: <span class="val">3B6D11</span>, X: 720, Y: 278<br><br>
+      Right content box:<br>
+      <div class="type">W: 330 &nbsp;&nbsp; H: 56 &nbsp;&nbsp; X: 720 &nbsp;&nbsp; Y: 300</div>
+      Fill: <span class="val">EAF3DE</span> → Stroke: <span class="val">97C459</span> → Corner radius: 8<br>
+      Text inside: <strong>[data-testid="related"]</strong> → font monospace, size: 13, colour: <span class="val">3B6D11</span>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-t">5</div><div class="action-title">Add confidence badge + buttons</div></div>
+    <div class="action-body">
+      Confidence badge:<br>
+      <div class="type">W: 200 &nbsp;&nbsp; H: 34 &nbsp;&nbsp; X: 580 &nbsp;&nbsp; Y: 376</div>
+      Fill: <span class="val">EEEDFE</span> → Corner radius: 20<br>
+      Text: <strong>🤖 AI Confidence: 96%</strong> → size: 13, colour: <span class="val">534AB7</span><br><br>
+
+      Checkbox row: draw W: 16, H: 16 square (stroke only, no fill) + text: "Apply fix to all similar broken locators" → size: 13, X: 360, Y: 430<br><br>
+
+      Reject button: W: 200, H: 44, fill: white, Stroke: <span class="val">E4E2DB</span>, text: "Reject — edit manually", X: 360, Y: 476<br>
+      Accept button: W: 320, H: 44, fill: <span class="val">3B6D11</span>, text: "✅ Accept fix &amp; re-run" white Bold, X: 580, Y: 476
+    </div>
+  </div>
+  <div class="tip">✅ Screen 6 done. The two most complex screens are behind you now.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 7 — RESULTS ═══════════════ -->
+<div id="tab-s7" class="panel">
+  <h1>Screen 7 — Run Results &amp; Analytics</h1>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-a">1</div><div class="action-title">Setup + 4 summary chips</div></div>
+    <div class="action-body">
+      Copy shell. Title: <strong>Run Results — #247</strong>. Active nav: Reports (Y: 308).<br><br>
+      Draw 4 stat chips in a row. Each: W: 258, H: 72, Corner radius: 10, Fill: FFFFFF, Stroke: E4E2DB<br>
+      X positions: 240, 514, 788, 1062. All at Y: 80<br><br>
+      <div class="type">
+        Chip 1: "42" (green, size 28 bold) + "Passed" (grey, size 12)<br>
+        Chip 2: "3" (red, size 28 bold) + "Failed"<br>
+        Chip 3: "2" (grey, size 28 bold) + "Skipped"<br>
+        Chip 4: "91%" (purple #534AB7, size 28 bold) + "Pass Rate"
+      </div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-a">2</div><div class="action-title">Results table (left side)</div></div>
+    <div class="action-body">
+      <div class="type">W: 680 &nbsp;&nbsp; H: 580 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 170</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+
+      Header row: "Test Case | Status | Duration | Actions" → size: 12, colour: 6B6960, Y: 184<br>
+      Divider line below headers: W: 640, H: 1, fill: E4E2DB, Y: 200<br><br>
+
+      5 result rows (each H: 44, alternating fill F9F8F6 / FFFFFF):<br>
+      <div class="type">
+        Row 1 Y:208: ✅ TC-001: Navigate to homepage | PASS | 0.8s | View log<br>
+        Row 2 Y:252: ✅ TC-002: Enter search query    | PASS | 1.2s | View log<br>
+        Row 3 Y:296: ❌ TC-003: Verify results        | FAIL | 2.1s | View log + File bug<br>
+        Row 4 Y:340: ⚡ TC-004: Click first result    | FLAKY| 1.9s | View log<br>
+        Row 5 Y:384: ✅ TC-005: AI healed + re-ran   | PASS | 1.4s | View log 🤖
+      </div>
+      "File bug" is a small button W: 70, H: 24, fill: FCEBEB, text: "File bug", colour: A32D2D<br>
+      "FLAKY" badge: fill FAEEDA, text colour: 854F0B
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-a">3</div><div class="action-title">Trend chart (right side)</div></div>
+    <div class="action-body">
+      <div class="type">W: 440 &nbsp;&nbsp; H: 580 &nbsp;&nbsp; X: 960 &nbsp;&nbsp; Y: 170</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+
+      Heading: <strong>Pass rate — last 14 runs</strong> → size: 14, Bold, X: 978, Y: 188<br><br>
+
+      Simulate a bar chart with rectangles of different heights:<br>
+      Draw 7 bars, each W: 32, fill: <span class="val">534AB7</span>, Corner radius: 4<br>
+      Place them in a row starting X: 980 with 24px gaps between each<br>
+      Give each a different height to show improvement trend: H: 120, 100, 140, 160, 130, 170, 180<br>
+      All bars bottom-aligned at Y: 580 (anchor from bottom)<br><br>
+
+      Y-axis labels (text): "60%" "75%" "90%" → size: 11, colour: 6B6960, X: 980<br>
+      X-axis labels: "Run 8" "Run 9" ... "Run 14" → size: 11, colour: 6B6960
+    </div>
+  </div>
+  <div class="tip">✅ Screen 7 done. One more to go — Integrations.</div>
+</div>
+
+<!-- ═══════════════ SCREEN 8 — INTEGRATIONS ═══════════════ -->
+<div id="tab-s8" class="panel">
+  <h1>Screen 8 — Integrations</h1>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-r">1</div><div class="action-title">Setup</div></div>
+    <div class="action-body">
+      Copy shell. Title: <strong>Integrations</strong>. Active nav: Integrations (Y: 360).<br><br>
+      Sub heading below top bar:<br>
+      Text: <strong>Connect QEngine to your DevOps pipeline</strong> → size: 14, colour: <span class="val">6B6960</span>, X: 240, Y: 76
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-r">2</div><div class="action-title">Draw 6 integration cards in a 3×2 grid</div></div>
+    <div class="action-body">
+      Each card: W: 348, H: 150, Corner radius: 12, Fill: FFFFFF, Stroke: E4E2DB<br><br>
+      Grid positions:<br>
+      <div class="type">
+        Row 1: X: 240, 604, 968 — Y: 108<br>
+        Row 2: X: 240, 604, 968 — Y: 274
+      </div>
+      Inside each card:<br>
+      1. Logo rectangle: W: 44, H: 44, fill varies, Corner radius: 8 — top left inside card<br>
+      2. App name: Bold size 15<br>
+      3. Status badge: Connected (green) or Not connected (amber/grey)<br>
+      4. Description: size 12, colour 6B6960<br>
+      5. Button at bottom right<br><br>
+
+      <div class="type">
+        Card 1 — Jenkins: logo fill EAF3DE. Status: ✅ Connected. Text: "Trigger runs on push/PR/merge". Button: "Configure" (outline)<br><br>
+        Card 2 — Jira: logo fill EEEDFE. Status: ✅ Connected. Text: "Auto-create bugs from failures". Button: "Configure"<br><br>
+        Card 3 — Zoho Sprints: logo fill E1F5EE. Status: ✅ Connected. Text: "Link runs to sprint stories". Button: "Configure"<br><br>
+        Card 4 — GitHub Actions: logo fill F9F8F6. Status: ⚠️ Not connected (amber). Text: "Run tests on every pull request". Button: "Connect" (purple fill)<br><br>
+        Card 5 — Slack: logo fill FAEEDA. Status: ⚠️ Not connected. Text: "Get run result notifications". Button: "Connect" (purple fill)<br><br>
+        Card 6 — GitLab CI: logo fill F9F8F6. Status: grey "Not connected". Text: "CI/CD pipeline integration". Button: "Connect" (purple fill)
+      </div>
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-r">3</div><div class="action-title">Pipeline settings panel at the bottom</div></div>
+    <div class="action-body">
+      <div class="type">W: 1160 &nbsp;&nbsp; H: 140 &nbsp;&nbsp; X: 240 &nbsp;&nbsp; Y: 440</div>
+      Fill: <span class="val">FFFFFF</span> → Stroke: <span class="val">E4E2DB</span> → Corner radius: <span class="val">10</span><br><br>
+
+      Heading: <strong>Pipeline trigger settings</strong> → size: 14, Bold, X: 258, Y: 452<br><br>
+
+      3 toggle rows (each H: 32, Y: 476, 508, 540):<br>
+      For each row: draw a pill toggle W: 44, H: 24, Corner radius: 999<br>
+      ON toggle: fill <span class="val">534AB7</span>. OFF toggle: fill <span class="val">E4E2DB</span><br><br>
+      <div class="type">
+        Toggle 1 (ON):  Run tests on every push to main branch<br>
+        Toggle 2 (OFF): Block merge if test suite fails<br>
+        Toggle 3 (ON):  Send Slack notification on failure
+      </div>
+    </div>
+  </div>
+  <div class="tip">🎉 All 8 screens done! Now go to the Share tab to present and share with leadership.</div>
+</div>
+
+<!-- ═══════════════ SHARE ═══════════════ -->
+<div id="tab-share" class="panel">
+  <h1>Share with leadership</h1>
+  <p>Two ways to present — presentation mode and share link.</p>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Present in the meeting</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">1</div><div class="action-title">Open presentation mode</div></div>
+    <div class="action-body">
+      <div class="what">✅ Press <span class="kbd">Ctrl + Shift + P</span> on your keyboard</div>
+      OR<br>
+      <div class="where">👀 Look at the TOP RIGHT of Figma — find the ▶ Play button</div>
+      <div class="what">✅ Click the ▶ button</div>
+      Your screens now show full-screen one by one — like a slideshow. Click anywhere to go to the next screen.
+    </div>
+  </div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Share a link with leadership</div><div class="div-line"></div></div>
+
+  <div class="action">
+    <div class="action-head"><div class="action-num n-g">2</div><div class="action-title">Get the shareable link</div></div>
+    <div class="action-body">
+      <div class="where">👀 Top right corner of Figma → blue button that says "Share"</div>
+      <div class="what">✅ Click <span class="click">Share</span></div>
+      A popup opens.<br><br>
+      <div class="where">👀 In the popup → find the dropdown that says "Only people invited"</div>
+      <div class="what">✅ Click that dropdown → change it to <span class="click">Anyone with the link</span></div>
+      <div class="where">👀 Below that → make sure it says "can view" (not "can edit")</div>
+      <div class="what">✅ Click <span class="click">Copy link</span></div>
+      Paste this link in your email or WhatsApp to leadership. They can open it in any browser — no Figma account needed.
+    </div>
+  </div>
+
+  <div class="div"><div class="div-line"></div><div class="div-text">Final checklist</div><div class="div-line"></div></div>
+
+  <ul class="cl">
+    <li><span class="chk"></span>File named "Zoho QEngine — UI System Design"</li>
+    <li><span class="chk"></span>Page 1 renamed "All Screens"</li>
+    <li><span class="chk"></span>Colour styles added (Brand/Purple, BG, Text, Border, State/Green, State/Red)</li>
+    <li><span class="chk"></span>Sidebar built and grouped (220×900, dark fill)</li>
+    <li><span class="chk"></span>Top bar built and grouped (1220×60, white)</li>
+    <li><span class="chk"></span>Screen 1 — Login (dark bg, centred white card)</li>
+    <li><span class="chk"></span>Screen 2 — Dashboard (KPI cards, project cards, run table)</li>
+    <li><span class="chk"></span>Screen 3 — Zia AI (upload options, generated output panel)</li>
+    <li><span class="chk"></span>Screen 4 — Test Builder (mode toggle, step list, assertions)</li>
+    <li><span class="chk"></span>Screen 5 — Live Run (progress bars, status rows, dark log)</li>
+    <li><span class="chk"></span>Screen 6 — Self-Healing (overlay + modal + diff + buttons)</li>
+    <li><span class="chk"></span>Screen 7 — Results (chips, table with FLAKY + FAIL, bar chart)</li>
+    <li><span class="chk"></span>Screen 8 — Integrations (6 cards, pipeline toggles)</li>
+    <li><span class="chk"></span>Share link set to "Anyone with link can view"</li>
+    <li><span class="chk"></span>Presentation mode tested (Ctrl+Shift+P)</li>
+  </ul>
+</div>
+
+<div class="bnav">
+  <button class="bnav-btn active" onclick="go('before')" id="bn-before"><span class="bicon">📖</span>Start</button>
+  <button class="bnav-btn" onclick="go('file')" id="bn-file"><span class="bicon">📁</span>Setup</button>
+  <button class="bnav-btn" onclick="go('shell')" id="bn-shell"><span class="bicon">🧱</span>Shell</button>
+  <button class="bnav-btn" onclick="go('s1')" id="bn-s1"><span class="bicon">1️⃣</span>Login</button>
+  <button class="bnav-btn" onclick="go('s2')" id="bn-s2"><span class="bicon">2️⃣</span>Dash</button>
+  <button class="bnav-btn" onclick="go('s3')" id="bn-s3"><span class="bicon">3️⃣</span>Zia</button>
+  <button class="bnav-btn" onclick="go('s4')" id="bn-s4"><span class="bicon">4️⃣</span>Build</button>
+  <button class="bnav-btn" onclick="go('s5')" id="bn-s5"><span class="bicon">5️⃣</span>Run</button>
+  <button class="bnav-btn" onclick="go('s6')" id="bn-s6"><span class="bicon">6️⃣</span>Heal</button>
+  <button class="bnav-btn" onclick="go('s7')" id="bn-s7"><span class="bicon">7️⃣</span>Result</button>
+  <button class="bnav-btn" onclick="go('s8')" id="bn-s8"><span class="bicon">8️⃣</span>Integ</button>
+  <button class="bnav-btn" onclick="go('share')" id="bn-share"><span class="bicon">🔗</span>Share</button>
+</div>
+
+<script>
+const panels=['before','file','shell','s1','s2','s3','s4','s5','s6','s7','s8','share'];
+function go(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('bn-'+id).classList.add('active');
+  const idx=panels.indexOf(id);
+  const tabs=document.querySelectorAll('.tab');
+  if(tabs[idx])tabs[idx].classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
