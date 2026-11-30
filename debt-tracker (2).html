@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debt Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0b0d;--s1:#111316;--s2:#181b20;--s3:#1f2229;
+  --border:#252830;--border2:#2e323d;
+  --acc:#b8f040;--danger:#f05555;--warn:#f0a840;--info:#40c8f0;--done:#3d4350;
+  --txt:#dde0e8;--muted:#5a6070;--muted2:#7a8090;
+  --fh:'Syne',sans-serif;--fm:'DM Mono',monospace;--r:10px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--fm);font-size:13px;line-height:1.5;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,var(--border) 39px,var(--border) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,var(--border) 39px,var(--border) 40px);opacity:.15;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+@media(max-width:720px){.app{grid-template-columns:1fr}}
+
+/* sidebar */
+.sb{background:var(--s1);border-right:1px solid var(--border);padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+@media(max-width:720px){.sb{display:none}}
+.sb-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.sb-tag{font-size:9px;color:var(--acc);letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px}
+.sb-name{font-family:var(--fh);font-size:17px;font-weight:800;line-height:1.1}
+.sb-name span{color:var(--acc)}
+.sb-nl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;padding:8px 20px 4px}
+.sb-btn{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;color:var(--muted2);font-family:var(--fm);font-size:12px;background:none;border:none;width:100%;text-align:left;transition:all .18s;border-left:2px solid transparent}
+.sb-btn:hover{color:var(--txt);background:var(--s2)}
+.sb-btn.on{color:var(--acc);background:rgba(184,240,64,.07);border-left-color:var(--acc)}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.sb-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)}
+
+/* main */
+.main{padding:30px 26px;overflow-x:hidden}
+@media(max-width:720px){.main{padding:18px 14px}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px}
+.pg-title{font-family:var(--fh);font-size:24px;font-weight:800}
+.pg-title span{color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+
+/* mobile nav */
+.mob-nav{display:none;background:var(--s1);border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap;padding:4px 12px}
+@media(max-width:720px){.mob-nav{display:block}}
+.mob-tab{display:inline-block;padding:8px 13px;font-size:11px;color:var(--muted2);cursor:pointer;border-bottom:2px solid transparent;transition:all .18s}
+.mob-tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px;margin-bottom:24px}
+.mc{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px}
+.mc-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+.mc-v{font-family:var(--fh);font-size:20px;font-weight:800;line-height:1}
+.mc-s{font-size:10px;color:var(--muted);margin-top:4px}
+.cg{color:var(--acc)}.cr{color:var(--danger)}.cw{color:var(--warn)}.ci{color:var(--info)}
+
+/* section */
+.sec{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* table card */
+.tcard{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.thead{display:grid;align-items:center;padding:0 12px;height:38px;background:var(--s2);border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.trow{display:grid;align-items:center;padding:9px 12px;border-bottom:1px solid var(--border);transition:background .15s;gap:6px}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:var(--s2)}
+.ttotal{display:grid;align-items:center;padding:10px 12px;background:var(--s3);border-top:1px solid var(--border2);font-size:12px;font-weight:500;gap:6px}
+
+/* col templates */
+.emi-g{grid-template-columns:1.8fr 95px 70px 95px 85px 90px 36px}
+.cc-g{grid-template-columns:1.6fr 110px 80px 80px 36px}
+.bil-g{grid-template-columns:1.6fr 110px 90px 80px 36px}
+.oth-g{grid-template-columns:1.6fr 110px 1fr 36px}
+.inc-g{grid-template-columns:1.6fr 110px 1fr 36px}
+@media(max-width:600px){
+  .emi-g{grid-template-columns:1.4fr 85px 60px 80px 28px}
+  .emi-g .hide-sm,.cc-g .hide-sm,.bil-g .hide-sm{display:none}
+  .cc-g{grid-template-columns:1.4fr 100px 70px 30px}
+  .bil-g{grid-template-columns:1.4fr 100px 80px 30px}
+  .oth-g,.inc-g{grid-template-columns:1.4fr 100px 1fr 30px}
+}
+
+/* inputs */
+.ei{background:var(--s3);border:1px solid var(--border2);color:var(--txt);font-family:var(--fm);font-size:12px;padding:5px 8px;border-radius:6px;width:100%;text-align:right;transition:border-color .2s}
+.ei:focus{outline:none;border-color:var(--acc);background:var(--s2)}
+.ei-txt{text-align:left}
+.ei-sm{font-size:11px;padding:4px 7px}
+
+/* badge */
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.bg{background:rgba(184,240,64,.12);color:var(--acc)}
+.bw{background:rgba(240,168,64,.12);color:var(--warn)}
+.br{background:rgba(240,85,85,.12);color:var(--danger)}
+.bd{background:rgba(61,67,80,.3);color:var(--done);text-decoration:line-through}
+
+/* progress */
+.prog{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:4px}
+.progf{height:100%;border-radius:2px;background:var(--acc)}
+
+/* buttons */
+.btn{font-family:var(--fm);font-size:11px;padding:8px 15px;border-radius:7px;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-p{background:var(--acc);color:#080a06;font-weight:500}
+.btn-p:hover{background:#caf558}
+.btn-o{background:transparent;border:1px solid var(--border2);color:var(--muted2)}
+.btn-o:hover{border-color:var(--acc);color:var(--acc)}
+.btn-d{background:transparent;border:1px solid rgba(240,85,85,.35);color:var(--danger);font-size:11px;padding:5px 10px;border-radius:5px;cursor:pointer}
+.btn-d:hover{background:rgba(240,85,85,.08)}
+.btn-add{background:rgba(184,240,64,.1);border:1px solid rgba(184,240,64,.3);color:var(--acc);font-size:11px;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:var(--fm);transition:all .2s}
+.btn-add:hover{background:rgba(184,240,64,.2)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.icon-btn{background:transparent;border:none;cursor:pointer;color:var(--danger);font-size:16px;padding:2px 4px;opacity:.6;transition:opacity .2s;line-height:1}
+.icon-btn:hover{opacity:1}
+
+/* report */
+.rbox{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;font-size:11.5px;line-height:1.9;white-space:pre-wrap;color:var(--muted2);max-height:560px;overflow-y:auto;font-family:var(--fm)}
+
+/* history */
+.hcard{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:9px}
+.hdate{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+.hstat{font-size:12px}
+.hstat span{display:block;font-size:10px;color:var(--muted);margin-bottom:2px}
+.hdelta{font-size:11px;margin-top:9px;padding:6px 10px;border-radius:6px;background:var(--s2);color:var(--muted2)}
+
+/* rname */
+.rn{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv{font-size:13px;font-weight:500}
+.rm{font-size:11px;color:var(--muted2)}
+
+/* toast */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#080a06;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:500;z-index:999;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.empty{color:var(--muted);font-size:12px;padding:22px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="mob-nav" id="mob-nav">
+  <span class="mob-tab on" onclick="showTab('dashboard',this)">Dashboard</span>
+  <span class="mob-tab" onclick="showTab('emi',this)">EMI Loans</span>
+  <span class="mob-tab" onclick="showTab('cc',this)">Credit Cards</span>
+  <span class="mob-tab" onclick="showTab('other',this)">Other / Income</span>
+  <span class="mob-tab" onclick="showTab('report',this)">Report</span>
+  <span class="mob-tab" onclick="showTab('history',this)">History</span>
+</div>
+
+<div class="app">
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-tag">Debt Tracker</div>
+    <div class="sb-name">Sameer<br><span>Ramzani</span></div>
+  </div>
+  <div class="sb-nl">Overview</div>
+  <button class="sb-btn on" onclick="showTab('dashboard',this)"><span class="sb-dot"></span>Dashboard</button>
+  <div class="sb-nl">Edit Data</div>
+  <button class="sb-btn" onclick="showTab('emi',this)"><span class="sb-dot"></span>EMI Loans</button>
+  <button class="sb-btn" onclick="showTab('cc',this)"><span class="sb-dot"></span>Credit Cards</button>
+  <button class="sb-btn" onclick="showTab('other',this)"><span class="sb-dot"></span>Other / Income</button>
+  <div class="sb-nl">Tools</div>
+  <button class="sb-btn" onclick="showTab('report',this)"><span class="sb-dot"></span>Generate Report</button>
+  <button class="sb-btn" onclick="showTab('history',this)"><span class="sb-dot"></span>Snapshot History</button>
+  <div class="sb-foot">Data in browser only.<br>Not synced anywhere.</div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="tab-dashboard" class="panel on">
+  <div class="topbar">
+    <div class="pg-title">Financial <span>Snapshot</span></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-o" onclick="exportData()">Export backup</button>
+      <label class="btn btn-o" style="cursor:pointer">Import backup<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
+      <button class="btn btn-p" onclick="saveSnapshot()">Save Snapshot</button>
+    </div>
+  </div>
+  <div class="metrics" id="d-metrics"></div>
+  <div class="sec">EMI Loans</div>
+  <div class="tcard" id="d-emi"></div>
+  <div class="sec">Credit Cards</div>
+  <div class="tcard" id="d-cc"></div>
+  <div class="sec">Other Dues</div>
+  <div class="tcard" id="d-other"></div>
+</div>
+
+<!-- EMI -->
+<div id="tab-emi" class="panel">
+  <div class="topbar">
+    <div class="pg-title">EMI <span>Loans</span></div>
+    <button class="btn btn-p" onclick="saveSnapshot()">Save Snapshot</button>
+  </div>
+  <p style="color:var(--muted);font-size:11px;margin-bottom:14px;">Edit any field — changes save instantly to browser. Use months=0 to mark a loan as closed.</p>
+  <div class="tcard">
+    <div class="thead emi-g"><span>Loan Name</span><span>EMI/Month</span><span>Months Left</span><span>Outstanding</span><span>Status</span><span class="hide-sm">Due Date</span><span></span></div>
+    <div id="emi-rows"></div>
+    <div class="ttotal emi-g" id="emi-total"></div>
+  </div>
+  <button class="btn-add" onclick="addEMI()">+ Add EMI Loan</button>
+</div>
+
+<!-- CC -->
+<div id="tab-cc" class="panel">
+  <div class="topbar">
+    <div class="pg-title">Credit <span>Cards</span></div>
+    <button class="btn btn-p" onclick="saveSnapshot()">Save Snapshot</button>
+  </div>
+  <div class="sec">Unbilled Transactions</div>
+  <div class="tcard">
+    <div class="thead cc-g"><span>Card Name</span><span>Unbilled Amt</span><span class="hide-sm">Interest %/mo</span><span>Monthly Cost</span><span></span></div>
+    <div id="cc-unb-rows"></div>
+    <div class="ttotal cc-g" id="cc-unb-total"></div>
+  </div>
+  <button class="btn-add" onclick="addCCUnb()">+ Add Card</button>
+
+  <div class="sec">Billed / Statement Due</div>
+  <div class="tcard">
+    <div class="thead bil-g"><span>Card Name</span><span>Statement Due</span><span>Due Date</span><span>Status</span><span></span></div>
+    <div id="cc-bil-rows"></div>
+    <div class="ttotal bil-g" id="cc-bil-total"></div>
+  </div>
+  <button class="btn-add" onclick="addCCBil()">+ Add Billed Entry</button>
+</div>
+
+<!-- OTHER -->
+<div id="tab-other" class="panel">
+  <div class="topbar">
+    <div class="pg-title">Other <span>Dues</span></div>
+    <button class="btn btn-p" onclick="saveSnapshot()">Save Snapshot</button>
+  </div>
+  <div class="sec">Other Dues (Friends, Gold Loan, etc.)</div>
+  <div class="tcard">
+    <div class="thead oth-g"><span>Name</span><span>Amount</span><span>Notes</span><span></span></div>
+    <div id="oth-rows"></div>
+    <div class="ttotal oth-g" id="oth-total"></div>
+  </div>
+  <button class="btn-add" onclick="addOther()">+ Add Due</button>
+
+  <div class="sec">Monthly Income</div>
+  <div class="tcard">
+    <div class="thead inc-g"><span>Source</span><span>Amount/Month</span><span></span><span></span></div>
+    <div id="inc-rows"></div>
+    <div class="ttotal inc-g" id="inc-total"></div>
+  </div>
+  <button class="btn-add" onclick="addIncome()">+ Add Income Source</button>
+
+  <div class="sec">Living Costs (roz ka kharch, mahine ka)</div>
+  <div class="tcard"><div class="trow oth-g"><span class="rn">Khana, petrol, ghar, sab</span><input id="liv" class="ei" type="number" min="0" oninput="D.living=+this.value;persist()" /><span class="rm">Expense sheet ke hisaab se update karo</span><span></span></div></div>
+</div>
+
+<!-- REPORT -->
+<div id="tab-report" class="panel">
+  <div class="topbar"><div class="pg-title">Generate <span>Report</span></div></div>
+  <div class="btn-row">
+    <button class="btn btn-p" onclick="genReport()">Generate Report</button>
+    <button class="btn btn-o" onclick="copyReport()">Copy to Clipboard</button>
+  </div>
+  <p style="color:var(--muted);font-size:11px;margin-bottom:14px;">Paste this into Claude for analysis.</p>
+  <div class="rbox" id="rout">Click "Generate Report" to create your snapshot.</div>
+</div>
+
+<!-- HISTORY -->
+<div id="tab-history" class="panel">
+  <div class="topbar"><div class="pg-title">Snapshot <span>History</span></div></div>
+  <div class="btn-row">
+    <button class="btn btn-d" onclick="clearHist()">Clear All History</button>
+  </div>
+  <div id="hist-list"></div>
+</div>
+
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// ══════════════════════════════════════════════
+// DEFAULT DATA: 23 November 2026 report (latest)
+const DEFAULTS = {
+  living:10000,
+  emi:[
+    {id:1, name:'Slice', emi:10257, months:5, orig:51285, duedate:'05/Dec'},
+    {id:2, name:'Varthana Edu Loan', emi:5690, months:3, orig:17070, duedate:'10/Dec'},
+    {id:3, name:'HDFC Jumbo Loan', emi:3599, months:3, orig:10797, duedate:'09/Dec'},
+    {id:4, name:'Health Insurance', emi:1393, months:3, orig:4179, duedate:''},
+    {id:5, name:'Poonawala PL', emi:3938, months:6, orig:23628, duedate:'05/Dec'},
+    {id:6, name:'Shadi Committee', emi:7500, months:6, orig:45000, duedate:'05 (har 2 mahine)'},
+    {id:7, name:'IDFC EMI', emi:6215, months:2, orig:12430, duedate:''},
+    {id:8, name:'Gold Loan EMI', emi:1021, months:3, orig:3063, duedate:'24/Dec'},
+  ],
+  cc_unb:[
+    {id:1, name:'ICICI Credit Card', amount:0, rate:1.15},
+    {id:2, name:'SBI Click Card',    amount:0, rate:1.15},
+    {id:3, name:'HDFC Credit Card',  amount:0, rate:1.15},
+    {id:4, name:'RBL Credit Card',   amount:0, rate:1.15},
+    {id:5, name:'IDFC Credit Card',  amount:0, rate:1.15},
+  ],
+  cc_bil:[
+    {id:1, name:'ICICI Credit Card', due:2844,  duedate:'08/Dec'},
+    {id:2, name:'SBI Click Card',    due:10000, duedate:'10/Dec'},
+    {id:3, name:'HDFC Credit Card',  due:15333, duedate:'10/Dec'},
+    {id:4, name:'RBL Credit Card',   due:160,   duedate:'10/Dec'},
+    {id:5, name:'IDFC Credit Card',  due:41265, duedate:'04/Dec'},
+  ],
+  other:[
+    {id:1, name:'Gold Loan',          amount:46000, notes:'2.24%/mo, close ASAP'},
+    {id:2, name:'Slice EMI 3 - May',  amount:6633,  notes:'₹6,633/mo from 5 May 2027, 1 month'},
+    {id:3, name:'Slice EMI 4 - June', amount:3682,  notes:'₹3,682/mo from 5 Jun 2027, 1 month'},
+  ],
+  income:[
+    {id:1, source:'Salary',  amount:62300},
+    {id:2, source:'Sister',  amount:20000},
+    {id:3, source:'Rubeena', amount:20000},
+  ]
+};
+
+// ══════════════════════════════════════════════
+// STORAGE — THE FIX: save full D object every change
+// ══════════════════════════════════════════════
+const SKEY = 'srt_v5';
+const HKEY = 'srt_hist_v4';
+
+function loadD(){
+  try{
+    const raw = localStorage.getItem(SKEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULTS));
+    const parsed = JSON.parse(raw);
+    // ensure all arrays exist (upgrade safety)
+    return {
+      emi:     parsed.emi     || JSON.parse(JSON.stringify(DEFAULTS.emi)),
+      cc_unb:  parsed.cc_unb  || JSON.parse(JSON.stringify(DEFAULTS.cc_unb)),
+      cc_bil:  parsed.cc_bil  || JSON.parse(JSON.stringify(DEFAULTS.cc_bil)),
+      other:   parsed.other   || JSON.parse(JSON.stringify(DEFAULTS.other)),
+      income:  parsed.income  || JSON.parse(JSON.stringify(DEFAULTS.income)),
+      living:  (typeof parsed.living==='number') ? parsed.living : 10000,
+    };
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULTS)); }
+}
+
+let D = loadD();
+
+function exportData(){const b=new Blob([JSON.stringify({D,hist:JSON.parse(localStorage.getItem(HKEY)||'[]')})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='debt-tracker-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Backup download hua')}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.D||!o.D.emi)throw 0;if(!confirm('Abhi ka data is backup se replace kar dun?'))return;D=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),o.D);if(o.hist)localStorage.setItem(HKEY,JSON.stringify(o.hist));persist();location.reload()}catch(e){toast('Yeh backup file sahi nahi hai')}};r.readAsText(f)}
+function persist(){
+  try{ localStorage.setItem(SKEY, JSON.stringify(D)); }
+  catch(e){ toast('⚠ Could not save — localStorage full?'); }
+}
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+let _nextId = 100;
+function uid(){ return ++_nextId; }
+
+const fmt = n => '₹' + Math.round(n||0).toLocaleString('en-IN');
+const pct = (a,b) => b ? Math.min(100,Math.round((a/b)*100)) : 0;
+
+function tEMI(){  return D.emi.reduce((s,r)=>s+(r.months>0?r.emi:0),0); }
+function tOutEMI(){ return D.emi.reduce((s,r)=>s+(r.emi*(r.months||0)),0); }
+function tUnb(){  return D.cc_unb.reduce((s,r)=>s+(r.amount||0),0); }
+function tBil(){  return D.cc_bil.reduce((s,r)=>s+(r.due||0),0); }
+function tOth(){  return D.other.reduce((s,r)=>s+(r.amount||0),0); }
+function tInc(){  return D.income.reduce((s,r)=>s+(r.amount||0),0); }
+function gapNow(){ return tInc() - tEMI() - tBil() - (D.living||0); }
+function tDebt(){ return tOutEMI()+tUnb()+tBil()+tOth(); }
+
+function bClass(m){ return m<=0?'bd':m<=4?'bg':m<=9?'bw':'br'; }
+function bText(m){  return m<=0?'Closed':m+' mo left'; }
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDash(){
+  const inc=tInc(), emi=tEMI(), unb=tUnb(), bil=tBil(), oth=tOth();
+  const surp = inc - emi - bil - (D.living||0);
+
+  document.getElementById('d-metrics').innerHTML=`
+    <div class="mc"><div class="mc-l">Monthly Income</div><div class="mc-v cg">${fmt(inc)}</div><div class="mc-s">All sources</div></div>
+    <div class="mc"><div class="mc-l">Total EMIs/Month</div><div class="mc-v cr">${fmt(emi)}</div><div class="mc-s">${pct(emi,inc)}% of income</div></div>
+    <div class="mc"><div class="mc-l">CC Unbilled</div><div class="mc-v cw">${fmt(unb)}</div><div class="mc-s">${D.cc_unb.length} cards</div></div>
+    <div class="mc"><div class="mc-l">CC Billed Due</div><div class="mc-v cw">${fmt(bil)}</div><div class="mc-s">Statement dues</div></div>
+    <div class="mc"><div class="mc-l">Other Dues</div><div class="mc-v ci">${fmt(oth)}</div><div class="mc-s">Gold loan etc.</div></div>
+    <div class="mc"><div class="mc-l">Total Outstanding</div><div class="mc-v cr">${fmt(tDebt())}</div><div class="mc-s">Everything combined</div></div>
+    <div class="mc"><div class="mc-l">Living Costs (yahin edit karo)</div><input class="ei" type="number" min="0" style="font-size:18px;margin-top:2px" value="${D.living||0}" onchange="D.living=+this.value;persist();renderDash()" /><div class="mc-s">Roz ka kharch / mahina</div></div>
+    <div class="mc"><div class="mc-l">${surp>=0?'Cash bacha':'CC se lena padega'}</div><div class="mc-v ${surp>=0?'cg':'cr'}">${surp>=0?'+':'−'}${fmt(Math.abs(surp))}</div><div class="mc-s">Income − EMI − CC bills − ${fmt(D.living||0)} living</div></div>
+  `;
+
+  const sorted=[...D.emi].sort((a,b)=>a.months-b.months);
+  document.getElementById('d-emi').innerHTML=`
+    <div class="thead emi-g"><span>Loan</span><span>EMI/mo</span><span>Months</span><span>Outstanding</span><span>Status</span><span class="hide-sm">Due Date</span><span></span></div>
+    ${sorted.map(r=>{
+      const out=r.emi*(r.months||0);
+      return `<div class="trow emi-g">
+        <span class="rn">${r.name}</span>
+        <span class="rv">${fmt(r.emi)}</span>
+        <span class="rm">${r.months||0}</span>
+        <span class="rv ${r.months>0?'cr':''}">${fmt(out)}</span>
+        <span><span class="badge ${bClass(r.months)}">${bText(r.months)}</span></span>
+        <span class="hide-sm rm">${r.duedate||'—'}</span>
+        <span></span>
+      </div>`;
+    }).join('')}
+    <div class="ttotal emi-g">
+      <strong>Total</strong><strong class="cr">${fmt(emi)}/mo</strong><span></span>
+      <strong class="cr">${fmt(tOutEMI())}</strong><span></span><span class="hide-sm"></span><span></span>
+    </div>`;
+
+  document.getElementById('d-cc').innerHTML=`
+    <div class="thead" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;padding:0 12px;height:38px;background:var(--s2);border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">
+      <span>Card</span><span>Unbilled</span><span>Billed Due</span><span>Total</span>
+    </div>
+    ${D.cc_unb.map((r,i)=>{
+      const b=D.cc_bil[i]||{due:0};
+      return `<div class="trow" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid var(--border);">
+        <span class="rn">${r.name}</span>
+        <span class="rv cw">${fmt(r.amount)}</span>
+        <span class="rv ${(b.due||0)>0?'cr':'rm'}">${fmt(b.due)}</span>
+        <span class="rv cr">${fmt((r.amount||0)+(b.due||0))}</span>
+      </div>`;
+    }).join('')}
+    <div class="ttotal" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;padding:10px 12px;background:var(--s3);border-top:1px solid var(--border2);">
+      <strong>Total</strong><strong class="cw">${fmt(unb)}</strong><strong class="cr">${fmt(bil)}</strong><strong class="cr">${fmt(unb+bil)}</strong>
+    </div>`;
+
+  document.getElementById('d-other').innerHTML=`
+    <div class="thead oth-g"><span>Name</span><span>Amount</span><span>Notes</span><span></span></div>
+    ${D.other.map(r=>`<div class="trow oth-g">
+      <span class="rn">${r.name}</span>
+      <span class="rv ${(r.amount||0)>0?'cw':'rm'}">${fmt(r.amount)}</span>
+      <span class="rm">${r.notes||''}</span><span></span>
+    </div>`).join('')}
+    <div class="ttotal oth-g"><strong>Total Other</strong><strong class="cw">${fmt(oth)}</strong><span></span><span></span></div>`;
+}
+
+// ══════════════════════════════════════════════
+// EMI TAB — inline editable, auto-save on blur
+// ══════════════════════════════════════════════
+function renderEMI(){
+  document.getElementById('emi-rows').innerHTML = D.emi.map((r,i)=>{
+    const out = (r.emi||0)*(r.months||0);
+    return `<div class="trow emi-g" id="er-${r.id}">
+      <input class="ei ei-txt" value="${r.name}" onchange="D.emi[${i}].name=this.value;persist();refreshEMIRow(${i})" />
+      <input class="ei" type="number" value="${r.emi}" min="0" onchange="D.emi[${i}].emi=+this.value;persist();refreshEMIRow(${i})" />
+      <input class="ei" type="number" value="${r.months}" min="0" onchange="D.emi[${i}].months=+this.value;persist();refreshEMIRow(${i})" />
+      <span class="rv cr" id="eout-${r.id}">${fmt(out)}</span>
+      <span id="ebadge-${r.id}"><span class="badge ${bClass(r.months)}">${bText(r.months)}</span></span>
+      <input class="ei ei-txt hide-sm" placeholder="dd/mmm" value="${r.duedate||''}" onchange="D.emi[${i}].duedate=this.value;persist()" />
+      <button class="icon-btn" onclick="delEMI(${i})" title="Delete">×</button>
+    </div>`;
+  }).join('');
+  updateEMITotal();
+}
+
+function refreshEMIRow(i){
+  const r=D.emi[i];
+  const out=(r.emi||0)*(r.months||0);
+  const eo=document.getElementById('eout-'+r.id);
+  const eb=document.getElementById('ebadge-'+r.id);
+  if(eo) eo.textContent=fmt(out);
+  if(eb) eb.innerHTML=`<span class="badge ${bClass(r.months)}">${bText(r.months)}</span>`;
+  updateEMITotal();
+}
+
+function updateEMITotal(){
+  document.getElementById('emi-total').innerHTML=`
+    <strong>Total</strong><strong class="cr">${fmt(tEMI())}/mo</strong><span></span>
+    <strong class="cr">${fmt(tOutEMI())}</strong><span></span><span class="hide-sm"></span><span></span>`;
+}
+
+function addEMI(){
+  const newItem={id:uid(),name:'New Loan',emi:0,months:1,orig:0,duedate:''};
+  D.emi.push(newItem);
+  persist();
+  renderEMI();
+  toast('Loan added — edit the fields');
+}
+
+function delEMI(i){
+  if(!confirm('Delete "'+D.emi[i].name+'"?')) return;
+  D.emi.splice(i,1);
+  persist();
+  renderEMI();
+  toast('Deleted');
+}
+
+// ══════════════════════════════════════════════
+// CC TAB
+// ══════════════════════════════════════════════
+function renderCC(){
+  document.getElementById('cc-unb-rows').innerHTML = D.cc_unb.map((r,i)=>`
+    <div class="trow cc-g">
+      <input class="ei ei-txt" value="${r.name}" onchange="D.cc_unb[${i}].name=this.value;persist();updateCCTotals()" />
+      <input class="ei" type="number" value="${r.amount}" min="0" onchange="D.cc_unb[${i}].amount=+this.value;persist();updateCCTotals()" />
+      <input class="ei hide-sm" type="number" value="${r.rate}" step="0.01" min="0" onchange="D.cc_unb[${i}].rate=+this.value;persist();updateCCTotals()" />
+      <span class="rv cw" id="ucost-${r.id}">${fmt((r.amount||0)*(r.rate||0)/100)}/mo</span>
+      <button class="icon-btn" onclick="delCCUnb(${i})">×</button>
+    </div>`).join('');
+  updateCCTotals();
+
+  document.getElementById('cc-bil-rows').innerHTML = D.cc_bil.map((r,i)=>`
+    <div class="trow bil-g">
+      <input class="ei ei-txt" value="${r.name}" onchange="D.cc_bil[${i}].name=this.value;persist()" />
+      <input class="ei" type="number" value="${r.due}" min="0" onchange="D.cc_bil[${i}].due=+this.value;persist();updateBilTotal()" />
+      <input class="ei ei-txt" placeholder="dd/mm" value="${r.duedate||''}" onchange="D.cc_bil[${i}].duedate=this.value;persist()" />
+      <span><span class="badge ${(r.due||0)>0?'br':'bd'}" id="bstat-${r.id}">${(r.due||0)>0?'Due':'Clear'}</span></span>
+      <button class="icon-btn" onclick="delCCBil(${i})">×</button>
+    </div>`).join('');
+  updateBilTotal();
+}
+
+function updateCCTotals(){
+  D.cc_unb.forEach((r,i)=>{
+    const el=document.getElementById('ucost-'+r.id);
+    if(el) el.textContent=fmt((r.amount||0)*(r.rate||0)/100)+'/mo';
+  });
+  document.getElementById('cc-unb-total').innerHTML=`
+    <strong>Total Unbilled</strong>
+    <strong class="cw">${fmt(tUnb())}</strong>
+    <span class="rm hide-sm">${fmt(D.cc_unb.reduce((s,r)=>s+(r.amount||0)*(r.rate||0)/100,0))}/mo interest</span>
+    <span></span><span></span>`;
+}
+
+function updateBilTotal(){
+  document.getElementById('cc-bil-total').innerHTML=`
+    <strong>Total Billed Due</strong><strong class="cr">${fmt(tBil())}</strong><span></span><span></span><span></span>`;
+}
+
+function addCCUnb(){
+  const n={id:uid(),name:'New Card',amount:0,rate:1.15};
+  D.cc_unb.push(n);
+  // also add matching billed entry
+  D.cc_bil.push({id:uid(),name:'New Card',due:0,duedate:''});
+  persist(); renderCC(); toast('Card added');
+}
+
+function addCCBil(){
+  D.cc_bil.push({id:uid(),name:'New Entry',due:0,duedate:''});
+  persist(); renderCC(); toast('Entry added');
+}
+
+function delCCUnb(i){
+  if(!confirm('Delete "'+D.cc_unb[i].name+'"?')) return;
+  D.cc_unb.splice(i,1);
+  persist(); renderCC(); toast('Deleted');
+}
+
+function delCCBil(i){
+  if(!confirm('Delete "'+D.cc_bil[i].name+'"?')) return;
+  D.cc_bil.splice(i,1);
+  persist(); renderCC(); toast('Deleted');
+}
+
+// ══════════════════════════════════════════════
+// OTHER / INCOME TAB
+// ══════════════════════════════════════════════
+function renderOther(){
+  document.getElementById('liv').value = D.living||0;
+  document.getElementById('oth-rows').innerHTML = D.other.map((r,i)=>`
+    <div class="trow oth-g">
+      <input class="ei ei-txt" value="${r.name}" onchange="D.other[${i}].name=this.value;persist()" />
+      <input class="ei" type="number" value="${r.amount}" min="0" onchange="D.other[${i}].amount=+this.value;persist();updateOthTotal()" />
+      <input class="ei ei-txt" value="${r.notes||''}" onchange="D.other[${i}].notes=this.value;persist()" />
+      <button class="icon-btn" onclick="delOther(${i})">×</button>
+    </div>`).join('');
+  updateOthTotal();
+
+  document.getElementById('inc-rows').innerHTML = D.income.map((r,i)=>`
+    <div class="trow inc-g">
+      <input class="ei ei-txt" value="${r.source}" onchange="D.income[${i}].source=this.value;persist()" />
+      <input class="ei" type="number" value="${r.amount}" min="0" onchange="D.income[${i}].amount=+this.value;persist();updateIncTotal()" />
+      <span></span>
+      <button class="icon-btn" onclick="delIncome(${i})">×</button>
+    </div>`).join('');
+  updateIncTotal();
+}
+
+function updateOthTotal(){
+  document.getElementById('oth-total').innerHTML=`<strong>Total</strong><strong class="cw">${fmt(tOth())}</strong><span></span><span></span>`;
+}
+function updateIncTotal(){
+  document.getElementById('inc-total').innerHTML=`<strong>Total Income</strong><strong class="cg">${fmt(tInc())}</strong><span></span><span></span>`;
+}
+function addOther(){
+  D.other.push({id:uid(),name:'New Due',amount:0,notes:''});
+  persist(); renderOther(); toast('Added');
+}
+function addIncome(){
+  D.income.push({id:uid(),source:'New Source',amount:0});
+  persist(); renderOther(); toast('Added');
+}
+function delOther(i){
+  if(!confirm('Delete "'+D.other[i].name+'"?')) return;
+  D.other.splice(i,1); persist(); renderOther(); toast('Deleted');
+}
+function delIncome(i){
+  if(!confirm('Delete "'+D.income[i].source+'"?')) return;
+  D.income.splice(i,1); persist(); renderOther(); toast('Deleted');
+}
+
+// ══════════════════════════════════════════════
+// REPORT
+// ══════════════════════════════════════════════
+function genReport(){
+  const now=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  const inc=tInc(),emi=tEMI(),unb=tUnb(),bil=tBil(),oth=tOth(),debt=tDebt();
+  const surp=inc-emi-bil-(D.living||0), surpEmi=inc-emi-(D.living||0);
+
+  const r=`════════════════════════════════════════════════
+SAMEER RAMZANI — FINANCIAL SNAPSHOT
+Date: ${now}
+════════════════════════════════════════════════
+
+INCOME
+─────────────────────────────────────────────
+${D.income.map(x=>`${x.source.padEnd(22)}${fmt(x.amount)}`).join('\n')}
+${'TOTAL INCOME'.padEnd(22)}${fmt(inc)}
+
+MONTHLY CASH FLOW
+─────────────────────────────────────────────
+Total Income          ${fmt(inc)}
+Total EMIs           -${fmt(emi)}
+CC Billed Due        -${fmt(bil)}
+Living Costs         -${fmt(D.living||0)}
+────────────────────────────────────
+${surp>=0?'Cash bacha            +':'CC se lena padega    '}${fmt(Math.abs(surp))}
+(EMI ke baad, CC bills ke bina: ${surpEmi>=0?'+':'−'}${fmt(Math.abs(surpEmi))})
+EMIs as % of Income   ${pct(emi,inc)}%
+
+EMI LOANS (${D.emi.filter(r=>r.months>0).length} active)
+─────────────────────────────────────────────
+${'Name'.padEnd(22)}${'EMI/mo'.padEnd(14)}${'Months'.padEnd(10)}Outstanding
+${D.emi.map(r=>`${r.name.padEnd(22)}${fmt(r.emi).padEnd(14)}${((r.months||0)+' mo').padEnd(10)}${fmt((r.emi||0)*(r.months||0))}`).join('\n')}
+${'TOTAL EMI OUTSTANDING'.padEnd(46)}${fmt(tOutEMI())}
+${'TOTAL MONTHLY EMI'.padEnd(46)}${fmt(emi)}/mo
+
+CREDIT CARDS — UNBILLED
+─────────────────────────────────────────────
+${'Card'.padEnd(22)}${'Unbilled'.padEnd(16)}Rate
+${D.cc_unb.map(r=>`${r.name.padEnd(22)}${fmt(r.amount).padEnd(16)}${r.rate}%/mo`).join('\n')}
+${'TOTAL UNBILLED'.padEnd(22)}${fmt(unb)}
+
+CREDIT CARDS — BILLED DUE
+─────────────────────────────────────────────
+${D.cc_bil.map(r=>`${r.name.padEnd(22)}${fmt(r.due).padEnd(16)}${r.duedate?'Due: '+r.duedate:''}`).join('\n')}
+${'TOTAL BILLED DUE'.padEnd(22)}${fmt(bil)}
+
+OTHER DUES
+─────────────────────────────────────────────
+${D.other.map(r=>`${r.name.padEnd(22)}${fmt(r.amount).padEnd(16)}${r.notes||''}`).join('\n')}
+${'TOTAL OTHER'.padEnd(22)}${fmt(oth)}
+
+GRAND TOTAL
+─────────────────────────────────────────────
+EMI Outstanding       ${fmt(tOutEMI())}
+CC Unbilled           ${fmt(unb)}
+CC Billed Due         ${fmt(bil)}
+Other Dues            ${fmt(oth)}
+────────────────────────────────────
+TOTAL DEBT            ${fmt(debt)}
+
+LOANS CLOSING IN ≤6 MONTHS
+─────────────────────────────────────────────
+${D.emi.filter(r=>r.months>0&&r.months<=6).sort((a,b)=>a.months-b.months).map(r=>`${r.name.padEnd(22)}${r.months} month(s) → saves ${fmt(r.emi)}/mo`).join('\n')||'None currently'}
+
+════════════════════════════════════════════════
+END OF REPORT
+════════════════════════════════════════════════`;
+
+  document.getElementById('rout').textContent=r;
+  toast('Report generated!');
+}
+
+function copyReport(){
+  const t=document.getElementById('rout').textContent;
+  if(t.startsWith('Click')){toast('Generate report first!');return;}
+  navigator.clipboard.writeText(t).then(()=>toast('Copied!')).catch(()=>{
+    // fallback
+    const ta=document.createElement('textarea');
+    ta.value=t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    toast('Copied!');
+  });
+}
+
+// ══════════════════════════════════════════════
+// SNAPSHOT HISTORY
+// ══════════════════════════════════════════════
+function saveSnapshot(){
+  const hist=JSON.parse(localStorage.getItem(HKEY)||'[]');
+  hist.unshift({
+    date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
+        +' '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+    ts:Date.now(),
+    totalDebt:tDebt(), totalEMI:tEMI(),
+    totalUnb:tUnb(), totalBil:tBil(),
+    totalOth:tOth(), totalInc:tInc(),
+  });
+  if(hist.length>36) hist.pop();
+  localStorage.setItem(HKEY,JSON.stringify(hist));
+  persist();
+  toast('Snapshot saved!');
+}
+
+function renderHist(){
+  const hist=JSON.parse(localStorage.getItem(HKEY)||'[]');
+  const el=document.getElementById('hist-list');
+  if(!hist.length){el.innerHTML='<div class="empty">No snapshots yet. Click "Save Snapshot" from any tab.</div>';return;}
+  el.innerHTML=hist.map((h,i)=>{
+    const prev=hist[i+1];
+    const delta=prev?prev.totalDebt-h.totalDebt:null;
+    return `<div class="hcard">
+      <div class="hdate">${h.date}${i===0?' <span class="badge bg">Latest</span>':''}</div>
+      <div class="hgrid">
+        <div class="hstat"><span>Total Debt</span><strong class="cr">${fmt(h.totalDebt)}</strong></div>
+        <div class="hstat"><span>Monthly EMIs</span><strong class="cr">${fmt(h.totalEMI)}</strong></div>
+        <div class="hstat"><span>CC Unbilled</span><strong class="cw">${fmt(h.totalUnb)}</strong></div>
+        <div class="hstat"><span>CC Billed</span><strong class="cw">${fmt(h.totalBil||0)}</strong></div>
+        <div class="hstat"><span>Other Dues</span><strong class="ci">${fmt(h.totalOth)}</strong></div>
+        <div class="hstat"><span>Income</span><strong class="cg">${fmt(h.totalInc)}</strong></div>
+      </div>
+      ${delta!==null?`<div class="hdelta">vs prev: debt ${delta>0?'<span style="color:var(--acc)">▼ '+fmt(delta)+' reduced</span>':'<span style="color:var(--danger)">▲ '+fmt(Math.abs(delta))+' increased</span>'}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function clearHist(){
+  if(!confirm('Delete all history?')) return;
+  localStorage.removeItem(HKEY);
+  renderHist(); toast('Cleared');
+}
+
+// ══════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════
+const TAB_FN = {dashboard:renderDash, emi:renderEMI, cc:renderCC, other:renderOther, report:()=>{}, history:renderHist};
+
+function showTab(name, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('tab-'+name).classList.add('on');
+  document.querySelectorAll('.sb-btn,.mob-tab').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  if(TAB_FN[name]) TAB_FN[name]();
+}
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+renderDash();
+</script>
+</body>
+</html>
